@@ -1,454 +1,417 @@
-
-import { useEffect, useState, useRef } from 'react';
-import Hero from '@/components/Hero';
-import Services from '@/components/Services';
-import ProductShowcase from '@/components/ProductShowcase';
-import Testimonials from '@/components/Testimonials';
-import SEO from '@/components/SEO';
-import {
-  ArrowRight, Code, Layers, Zap, Clock, Users, Award, ChevronRight, Calendar, Eye,
-  Shield, Brain, Database, LineChart, BarChart, Cpu, Server, Globe, CheckCircle, Sparkles,
-  Mail, Phone, Building, Briefcase, GraduationCap, Target, MessageSquare, HelpCircle,
-  PlusCircle, MinusCircle, Star, Heart, Lightbulb, Rocket, Headphones, ShoppingBag
-} from 'lucide-react';
+import { useLayoutEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import HexagonNetwork from '@/components/HexagonNetwork';
-import LazyImage from '@/components/LazyImage';
-import { getOptimizedImageUrl } from '@/utils/imageOptimization';
-import FloatingElement from '@/components/FloatingElement';
+import SEO from '@/components/SEO';
+import { cn } from '@/lib/utils';
+import { sendEmail } from '@/utils/emailService';
+import { initiateRazorpayBookCheckout, RAZORPAY_BOOK_CONFIG } from '@/utils/razorpayCheckout';
+import './Index.css';
 
-// Animation utility for counting up numbers
-const CountUp = ({ end, duration = 2000, suffix = "" }) => {
-  const [count, setCount] = useState(0);
-  const countRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+const BOOK_PRODUCT_ID = 'reelface-content-creation-book';
+const BOOK_PRICE_INR = RAZORPAY_BOOK_CONFIG.amountInPaise / 100;
+const BOOKING_SUBJECT = 'REELFACE Booking Enquiry';
+// Same inbox the email pipeline delivers to.
+const BOOKING_EMAIL = 'thereelface@gmail.com';
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
+const BOOK_TOPICS = [
+  'Understanding the Creator Economy',
+  'Creator vs Business Owner Mindset',
+  'Finding Your Niche and Target Audience',
+  'Personal Branding and Brand Identity',
+  'Storytelling and Content Hooks',
+  'Content Pillars and Content Formats',
+  'Instagram, YouTube, and Other Platforms',
+  'Understanding Algorithms and Analytics',
+  'Content Planning and 90-Day Strategy',
+  'AI Tools for Content Creation',
+  'Monetization and Building Income Streams',
+];
 
-    if (countRef.current) {
-      observer.observe(countRef.current);
-    }
+// The rest of the site, reached from the footer of this page.
+const SITE_LINKS = [
+  { label: 'Crowd Face Marketing', to: '/crowd-face-marketing' },
+  { label: 'Become a Face', to: '/becomeaface' },
+  { label: 'Pricing', to: '/pricing' },
+  { label: 'Community', to: '/community' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Privacy Policy', to: '/privacy-policy' },
+  { label: 'Terms of Service', to: '/terms-of-service' },
+  { label: 'Cookies Policy', to: '/cookies-policy' },
+];
 
-    return () => {
-      if (countRef.current) {
-        observer.disconnect();
-      }
-    };
-  }, []);
+const Header = () => (
+  <header>
+    <div className="wrap nav">
+      <a className="logo" href="#home">
+        REEL<span>FACE</span>.
+      </a>
+      <nav className="navlinks" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#learn">Learn</a>
+        <a href="#booking">Book Me</a>
+      </nav>
+      <a className="btn" href="#booking">Book for an Ad ↗</a>
+    </div>
+  </header>
+);
 
-  useEffect(() => {
-    if (!isVisible) return;
+const Hero = () => (
+  <section className="hero" id="home">
+    <div className="wrap">
+      <div className="eyebrow">Professional brand promotions & ad shoots</div>
+      <h1>
+        Your brand.
+        <br />
+        My <em>face.</em>
+        <br />
+        Your story.
+      </h1>
+      <p className="hero-copy">
+        Give your brand a face people can connect with. Book me for promotional videos and
+        advertisement shoots created around your brand and campaign.
+      </p>
+      <div className="hero-actions">
+        <a className="btn" href="#booking">Book me for your ad ↗</a>
+        <a className="btn light" href="#learn">Get the Book — ₹{BOOK_PRICE_INR} ↗</a>
+        <a className="btn ghost" href="#services">Explore services ↓</a>
+      </div>
+      <div className="hero-note">Brand promotion videos · Advertisement shoots · Content creation book</div>
+    </div>
+  </section>
+);
 
-    let startTime;
-    const animateCount = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
-      const progressPercent = Math.min(progress / duration, 1);
-      setCount(Math.floor(progressPercent * end));
+const Services = () => (
+  <section id="services">
+    <div className="wrap">
+      <div className="section-head">
+        <div className="eyebrow">What you can book</div>
+        <h2>
+          Two ways to put
+          <br />
+          your brand forward.
+        </h2>
+        <p className="intro">
+          Choose the service you need and mention the number of videos or shoots required in
+          your booking enquiry.
+        </p>
+      </div>
+      <div className="offer-grid">
+        <article className="offer red">
+          <div className="number">01 / PROMOTION VIDEO</div>
+          <div>
+            <h3>Brand promotion videos.</h3>
+            <p>
+              Promotional videos featuring your brand, product or service with a clear message
+              for your target audience.
+            </p>
+          </div>
+        </article>
+        <article className="offer">
+          <div className="number">02 / AD SHOOT</div>
+          <div>
+            <h3>Advertisement shoots.</h3>
+            <p>
+              On-camera participation in planned advertisement shoots for your brand, campaign
+              or product.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+);
 
-      if (progressPercent < 1) {
-        requestAnimationFrame(animateCount);
-      }
-    };
-
-    requestAnimationFrame(animateCount);
-  }, [end, duration, isVisible]);
-
-  return <span ref={countRef}>{count}{suffix}</span>;
-};
-
-const Index = () => {
-  // For technologies section
-  const [activeTab, setActiveTab] = useState(0);
-  const techCategories = [
-    { name: "AI & ML", icon: <Zap className="h-5 w-5" /> },
-    { name: "Web Development", icon: <Code className="h-5 w-5" /> },
-    { name: "Cloud & DevOps", icon: <Layers className="h-5 w-5" /> }
-  ];
-
-  const techStacks = [
-    // AI & ML
-    [
-      { name: "TensorFlow", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Tensorflow_logo.svg/1200px-Tensorflow_logo.svg.png" },
-      { name: "PyTorch", logo: "https://pytorch.org/assets/images/pytorch-logo.png" },
-      { name: "Scikit-learn", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/1200px-Scikit_learn_logo_small.svg.png" },
-      { name: "Keras", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Keras_logo.svg/1200px-Keras_logo.svg.png" },
-      { name: "NLTK", logo: "https://miro.medium.com/max/592/1*YM2HXc7f4v02pZBEO8h-qw.png" },
-      { name: "OpenCV", logo: "https://opencv.org/wp-content/uploads/2020/07/OpenCV_logo_black-2.png" }
-    ],
-    // Web Development
-    [
-      { name: "React", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1200px-React-icon.svg.png" },
-      { name: "Node.js", logo: "https://nodejs.org/static/images/logos/nodejs-new-pantone-black.svg" },
-      { name: "TypeScript", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/1200px-Typescript_logo_2020.svg.png" },
-      { name: "Next.js", logo: "https://seeklogo.com/images/N/next-js-logo-8FCFF51DD2-seeklogo.com.png" },
-      { name: "Tailwind CSS", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tailwind_CSS_Logo.svg/1200px-Tailwind_CSS_Logo.svg.png" },
-      { name: "GraphQL", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/GraphQL_Logo.svg/1200px-GraphQL_Logo.svg.png" }
-    ],
-    // Cloud & DevOps
-    [
-      { name: "AWS", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/1200px-Amazon_Web_Services_Logo.svg.png" },
-      { name: "Docker", logo: "https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png" },
-      { name: "Kubernetes", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Kubernetes_logo_without_workmark.svg/1200px-Kubernetes_logo_without_workmark.svg.png" },
-      { name: "GitHub Actions", logo: "https://github.githubassets.com/images/modules/site/features/actions-icon-actions.svg" },
-      { name: "Terraform", logo: "https://www.datocms-assets.com/2885/1620155116-brandhcterraformverticalcolor.svg" },
-      { name: "Azure", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Microsoft_Azure.svg/1200px-Microsoft_Azure.svg.png" }
-    ]
-  ];
-
-  // For client logos section
-  const clientLogos = [
-    { name: "Microsoft", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/200px-Microsoft_logo.svg.png" },
-    { name: "Google", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/220px-Google_2015_logo.svg.png" },
-    { name: "Amazon", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/200px-Amazon_logo.svg.png" },
-    { name: "IBM", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/200px-IBM_logo.svg.png" },
-    { name: "Intel", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Intel_logo_%282006-2020%29.svg/200px-Intel_logo_%282006-2020%29.svg.png" },
-    { name: "Nvidia", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Nvidia_logo.svg/200px-Nvidia_logo.svg.png" }
-  ];
-
-  // For industry applications section
-  const industryApplications = [
-    {
-      industry: "Healthcare",
-      icon: <Heart className="h-8 w-8" />,
-      applications: [
-        "Predictive diagnostics and early disease detection",
-        "Medical image analysis and interpretation",
-        "Personalized treatment recommendations",
-        "Patient monitoring and care management"
-      ]
-    },
-    {
-      industry: "Finance",
-      icon: <Briefcase className="h-8 w-8" />,
-      applications: [
-        "Fraud detection and prevention",
-        "Algorithmic trading and investment",
-        "Risk assessment and management",
-        "Customer service automation"
-      ]
-    },
-    {
-      industry: "Manufacturing",
-      icon: <Cpu className="h-8 w-8" />,
-      applications: [
-        "Predictive maintenance and equipment optimization",
-        "Quality control and defect detection",
-        "Supply chain optimization",
-        "Production planning and scheduling"
-      ]
-    },
-    {
-      industry: "Retail",
-      icon: <ShoppingBag className="h-8 w-8" />,
-      applications: [
-        "Personalized shopping experiences",
-        "Inventory management and optimization",
-        "Customer behavior analysis",
-        "Demand forecasting and pricing optimization"
-      ]
-    }
-  ];
-
-  // For FAQ section
-  const faqs = [
-    {
-      question: "What is Crowd Face Marketing?",
-      answer: "Crowd Face Marketing is a unique promotional model where real people — customers, creators, and the public — visit your business location, capture content, and share it on their social media. This boosts brand visibility, builds trust, and drives more footfall."
-    },
-    {
-      question: "How does Reelface help my business grow?",
-      answer: "We create and promote engaging content that brings attention to your brand. Real faces + real experiences = higher trust and organic reach. We also handle full video production services to showcase your brand professionally."
-    },
-    {
-      question: "Do we need to create content ourselves?",
-      answer: "No! Our Team comes to your location and creates content. We can also produce professional brand videos if you want high-quality reels, ads, and stories."
-    },
-    {
-      question: "Which industries can use Crowd Face Marketing?",
-      answer: "Any brand that wants visibility — especially cafés, restaurants, retail stores, gyms, clinics, salons, co-working spaces, and local businesses ready to attract more customers."
-    },
-    {
-      question: "How do the onsite shoots work?",
-      answer: "Our crowd visits your brand, explores your product/service, captures content, and posts from their profiles. You get genuine customer reviews and online reach."
-    },
-    {
-      question: "What locations do you serve?",
-      answer: "We are based in Banjara Hills, Hyderabad, and operate across South india."
-    },
-    {
-      question: "What if I need only video production services?",
-      answer: "No problem! We offer individual services like reel shoots, ad filmmaking, editing, and content strategy even without crowd promotion."
-    },
-    {
-      question: "How do I get started?",
-      answer: "Just contact our team and share your brand goals. We'll plan the best mix of crowd promotion + content creation to grow your business."
-    },
-    {
-      question: "Can I choose the type of crowd or creators?",
-      answer: "Yes. Based on your target audience, we select relevant faces or micro-influencers who match your brand vibe."
-    },
-    {
-      question: "How soon can I see results?",
-      answer: "You'll start gaining visibility and engagement from the very first campaign."
-    }
-  ];
-
-
-  // For team highlights section
-  const teamHighlights = [
-    {
-      name: "Dr. Sarah Johnson",
-      role: "Chief AI Scientist",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-      expertise: "Machine Learning, Neural Networks",
-      background: "Ph.D. in Computer Science, 15+ years in AI research"
-    },
-    {
-      name: "Michael Chen",
-      role: "Lead AI Engineer",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-      expertise: "Deep Learning, Computer Vision",
-      background: "Former Tech Lead at Google AI, 10+ years experience"
-    },
-    {
-      name: "Priya Patel",
-      role: "Data Science Director",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-      expertise: "Predictive Analytics, NLP",
-      background: "M.S. in Data Science, Led projects for Fortune 500 companies"
-    }
-  ];
-
+const CourseBookCard = () => {
+  const [status, setStatus] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      
+    <aside className="book-card" aria-label="Content Creation Course Book">
+      <div className="book-badge">Digital Ebook · Instant Access</div>
+      <h3 className="book-title">The Complete Content Creation Playbook</h3>
+      <p className="book-subtitle">
+        11 structured chapters covering strategy, storytelling, AI workflows, and monetization.
+      </p>
+      <div className="price-block">
+        <div className="price-amount">
+          <span>₹</span>
+          {BOOK_PRICE_INR}
+        </div>
+        <div className="price-meta">
+          One-time payment
+          <br />
+          Digital Edition
+        </div>
+      </div>
+      <button
+        type="button"
+        className="btn book-cta"
+        disabled={busy}
+        onClick={() => initiateRazorpayBookCheckout(BOOK_PRODUCT_ID, setStatus, setBusy)}
+      >
+        Get the Book ↗
+      </button>
+      <div className="payment-note">
+        <span>Secure checkout via Razorpay</span>
+        <span>UPI · Cards · NetBanking</span>
+      </div>
+      <div className={cn('rzp-status', status && 'visible')} role="status" aria-live="polite">
+        {status}
+      </div>
+    </aside>
+  );
+};
+
+const Learn = () => (
+  <section className="learn-section" id="learn" aria-labelledby="learn-heading">
+    <div className="wrap learn-grid">
+      <div>
+        <div className="eyebrow">LEARN WITH REELFACE</div>
+        <h2 id="learn-heading">Learn Content Creation. Build Your Influence.</h2>
+        <p className="learn-desc">
+          Whether you're a beginner, aspiring creator, or business owner, learn how to create
+          meaningful content, build your personal brand, grow your audience, and turn your
+          content into opportunities.
+        </p>
+        <div className="topics-label">What's inside the course book</div>
+        <ul className="topics-list">
+          {BOOK_TOPICS.map((topic) => (
+            <li key={topic}>{topic}</li>
+          ))}
+        </ul>
+      </div>
+      <CourseBookCard />
+    </div>
+  </section>
+);
+
+type SubmitState = 'idle' | 'sending' | 'sent' | 'fallback';
+
+const BookingForm = () => {
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const value = (field: string) => String(data.get(field) ?? '').trim();
+
+    const name = value('name');
+    const email = value('email');
+    const details = [
+      `Phone / WhatsApp: ${value('phone')}`,
+      `Service: ${value('service')}`,
+      `Number of promotion videos: ${value('videos') || 'Not specified'}`,
+      `Number of ad shoots: ${value('shoots') || 'Not specified'}`,
+      `Platforms: ${value('platforms') || 'Not specified'}`,
+      `Ad usage period: ${value('duration') || 'To be discussed'}`,
+      'Advertising usage rights: Yes — discuss and obtain required advertising usage rights',
+      '',
+      'Campaign brief:',
+      value('brief') || 'Not provided',
+    ];
+
+    setSubmitState('sending');
+    const result = await sendEmail({ name, email, subject: BOOKING_SUBJECT, message: details.join('\n') });
+
+    if (result.success) {
+      form.reset();
+      setSubmitState('sent');
+      return;
+    }
+
+    // Email pipeline unreachable: hand the enquiry to the visitor's mail app instead.
+    const enquiry = ['REELFACE BOOKING ENQUIRY', '', `Name / Company: ${name}`, `Email: ${email}`, ...details].join('\n');
+    const mail = document.createElement('a');
+    mail.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(BOOKING_SUBJECT)}&body=${encodeURIComponent(enquiry)}`;
+    mail.click();
+    setSubmitState('fallback');
+  };
+
+  return (
+    <form id="bookingForm" onSubmit={handleSubmit}>
+      <div className="field">
+        <label htmlFor="name">Your name / company *</label>
+        <input id="name" name="name" required placeholder="Name or brand name" />
+      </div>
+      <div className="field">
+        <label htmlFor="email">Email address *</label>
+        <input id="email" name="email" type="email" required placeholder="you@company.com" />
+      </div>
+      <div className="field">
+        <label htmlFor="phone">Phone / WhatsApp *</label>
+        <input id="phone" name="phone" type="tel" required placeholder="+91" />
+      </div>
+      <div className="field">
+        <label htmlFor="service">What do you want to book? *</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option value="Brand promotion video">Brand promotion video</option>
+          <option value="Advertisement shoot">Advertisement shoot</option>
+          <option value="Both">Both</option>
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="videos">Number of promotion videos</label>
+        <input id="videos" name="videos" type="number" min="0" step="1" placeholder="e.g. 2" />
+      </div>
+      <div className="field">
+        <label htmlFor="shoots">Number of ad shoots</label>
+        <input id="shoots" name="shoots" type="number" min="0" step="1" placeholder="e.g. 1" />
+      </div>
+      <div className="field">
+        <label htmlFor="platforms">Where will the ad be used?</label>
+        <input id="platforms" name="platforms" placeholder="Instagram, YouTube, TV, website..." />
+      </div>
+      <div className="field">
+        <label htmlFor="duration">Required ad usage period</label>
+        <select id="duration" name="duration">
+          <option value="">Select / discuss later</option>
+          <option value="1 month">1 month</option>
+          <option value="3 months">3 months</option>
+          <option value="6 months">6 months</option>
+          <option value="12 months">12 months</option>
+          <option value="Perpetual / buyout request">Perpetual / buyout request</option>
+          <option value="Not sure — please discuss">Not sure — please discuss</option>
+        </select>
+      </div>
+      <div className="rights-box">
+        <label>Advertising usage rights *</label>
+        <p>
+          Will you require permission to use the content as an advertisement on your brand's
+          channels or in paid campaigns? Final rights, duration, platforms and fees are subject
+          to a separate written agreement.
+        </p>
+        <label className="checkline">
+          <input type="checkbox" id="rights" name="rights" required /> Yes, I would like to
+          discuss and obtain the required advertising usage rights.
+        </label>
+      </div>
+      <div className="field full">
+        <label htmlFor="brief">Campaign brief / additional details</label>
+        <textarea
+          id="brief"
+          name="brief"
+          placeholder="Tell me about your brand, product, campaign idea, location and expected timeline..."
+        />
+      </div>
+      <p className="form-foot">
+        Submitting this enquiry does not confirm a booking or grant advertising usage rights.
+        The scope, fee and rights will be agreed before work begins.
+      </p>
+      <div className="form-submit">
+        <button className="btn" type="submit" disabled={submitState === 'sending'}>
+          {submitState === 'sending' ? 'Sending…' : 'Send booking enquiry ↗'}
+        </button>
+        <small>Emailed directly — you'll get a confirmation.</small>
+      </div>
+      <div
+        className={cn('form-status', (submitState === 'sent' || submitState === 'fallback') && 'visible')}
+        role="status"
+        aria-live="polite"
+      >
+        {submitState === 'sent' && <p>Enquiry sent. I'll review your brief and get back to you.</p>}
+        {submitState === 'fallback' && (
+          <p>
+            Couldn't send directly — your email app should open with the enquiry filled in. If it doesn't, email{' '}
+            <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>{' '}
+            or WhatsApp{' '}
+            <a href="https://wa.me/919505613553" target="_blank" rel="noopener noreferrer">
+              +91 9505613553
+            </a>
+            .
+          </p>
+        )}
+      </div>
+    </form>
+  );
+};
+
+const Booking = () => (
+  <section className="booking" id="booking">
+    <div className="wrap booking-grid">
+      <div className="booking-copy">
+        <div className="eyebrow">Booking enquiry</div>
+        <h2>Tell me what your brand needs.</h2>
+        <p>
+          Share your requirements, the number of videos or ad shoots, and where you intend to
+          use the advertisement. I'll review your brief and get back to you.
+        </p>
+        <div className="note">
+          <strong>About ad usage rights</strong>
+          <br />
+          Advertising usage rights, platforms, duration and any paid-media usage must be
+          discussed and agreed separately before the campaign is confirmed.
+        </div>
+      </div>
+      <BookingForm />
+    </div>
+  </section>
+);
+
+const ClosingCta = () => (
+  <section className="cta">
+    <div className="wrap">
+      <div className="eyebrow">For brands, agencies & businesses</div>
+      <h2>Ready to put your brand in the spotlight?</h2>
+      <p>
+        Send your requirements and let's discuss your next promotion video or advertisement
+        shoot.
+      </p>
+      <a className="btn light" href="#booking">Start a booking enquiry ↗</a>
+    </div>
+  </section>
+);
+
+const Footer = () => (
+  <footer>
+    <div className="wrap footer-inner">
+      <a className="footer-logo" href="#home">
+        REEL<span>FACE</span>.
+      </a>
+      <span>Brand promotion videos · Advertisement shoots</span>
+      <span>
+        Made by{' '}
+        <a className="credit" href="https://devmithra.com" target="_blank" rel="noopener noreferrer">
+          DevMithra
+        </a>
+      </span>
+      <span>© {new Date().getFullYear()} REELFACE</span>
+    </div>
+    <nav className="wrap footer-links" aria-label="More from ReelFace">
+      {SITE_LINKS.map(({ label, to }) => (
+        <Link key={to} to={to}>
+          {label}
+        </Link>
+      ))}
+    </nav>
+  </footer>
+);
+
+const Index = () => {
+  useLayoutEffect(() => {
+    // Smooth #anchor scrolling and a black canvas behind the page (see Index.css).
+    document.documentElement.classList.add('rf-book-page');
+    return () => document.documentElement.classList.remove('rf-book-page');
+  }, []);
+
+  return (
+    <div className="rf-book">
       <SEO
-        title="ReelFace - Book crowd faces"
-        description="Where real people create real impact through Crowd Face Marketing."
+        title="REELFACE — Book Me for Your Brand"
+        description="Book REELFACE for brand promotion videos and advertisement shoots."
       />
-      <Hero />
-
-      {/* Stats Section */}
-      <section className="py-16 bg-white relative overflow-hidden">
-        <div className="container-custom">
-          <div className="text-center mb-10">
-            <FloatingElement animationType="slide-up" delay={0.1}>
-              <h2 className="heading-lg mb-4">Our Impact in Numbers</h2>
-            </FloatingElement>
-            <FloatingElement animationType="slide-up" delay={0.2}>
-              <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-                Where Memorable Presence Meets Measurable Growth.
-              </p>
-            </FloatingElement>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center relative z-10">
-            {[
-              { value: 50, suffix: "+", label: "Clients", icon: <Globe className="h-8 w-8" /> },
-              { value: 80, suffix: "M+", label: "Organic Views", icon: <CheckCircle className="h-8 w-8" /> },
-              { value: 2, suffix: "+", label: "Years Experience", icon: <Award className="h-8 w-8" /> },
-              { value: 90, suffix: "%", label: "Repeat Clients", icon: <Users className="h-8 w-8" /> }
-            ].map((stat, index) => (
-              <FloatingElement
-                key={index}
-                animationType="fade"
-                delay={0.3 + index * 0.1}
-                hoverEffect={true}
-              >
-                <div className="bg-gradient-to-br from-white to-gray-50 p-6 rounded-xl shadow-sm border border-gray-100 transform transition-all duration-300 hover:shadow-md">
-                  <div className="inline-flex items-center justify-center bg-gradient-to-r from-reelred/10 to-reelblack/10 p-3 rounded-full mb-4 text-reelred">
-                    {stat.icon}
-                  </div>
-                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-reelred to-reelblack bg-clip-text text-transparent mb-2">
-                    <CountUp end={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <p className="text-gray-600 font-medium">{stat.label}</p>
-                </div>
-              </FloatingElement>
-            ))}
-          </div>
-
-
-          
-        </div>
-        {/* Background animation */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
-          <HexagonNetwork width={1200} height={400} nodeCount={40} />
-        </div>
-
-        {/* Animated background elements */}
-        <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-reelred/5 blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-reelblack/5 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-      </section>
-
-
-      <Services />
-
-
-      {/* FAQ Section */}
-      <section className="section bg-gray-50 relative overflow-hidden">
-        <div className="container-custom relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <FloatingElement animationType="slide-up" delay={0.1}>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberpink/10 text-cyberpink text-sm font-medium mb-4">
-                <HelpCircle className="h-4 w-4 mr-2" />
-                Common Questions
-              </div>
-            </FloatingElement>
-            <FloatingElement animationType="slide-up" delay={0.2}>
-              <h2 className="heading-lg mb-4">Frequently Asked Questions</h2>
-            </FloatingElement>
-            <FloatingElement animationType="slide-up" delay={0.3}>
-              <p className="text-gray-600 text-lg">
-                Find answers to common questions about our AI development services and process
-              </p>
-            </FloatingElement>
-          </div>
-
-          <div className="max-w-4xl mx-auto">
-            {faqs.map((faq, index) => (
-              <FloatingElement
-                key={index}
-                animationType="slide-up"
-                delay={0.4 + index * 0.1}
-              >
-                <div className="mb-6 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                  <details className="group">
-                    <summary className="flex items-center justify-between p-6 cursor-pointer">
-                      <h3 className="text-xl font-bold text-gray-800">{faq.question}</h3>
-                      <div className="ml-4">
-                        <div className="bg-gradient-to-r from-cyberpink to-cyberpurple text-white p-1 rounded-full transform transition-transform duration-300 group-open:rotate-45">
-                          <PlusCircle className="h-6 w-6" />
-                        </div>
-                      </div>
-                    </summary>
-                    <div className="px-6 pb-6 text-gray-600">
-                      <div className="border-t border-gray-100 pt-4">
-                        <p>{faq.answer}</p>
-                      </div>
-                    </div>
-                  </details>
-                </div>
-              </FloatingElement>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <FloatingElement animationType="slide-up" delay={0.9} hoverEffect={true}>
-              <Link to="/contact" className="button-secondary inline-flex items-center">
-                Have More Questions? Contact Us
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </FloatingElement>
-          </div>
-        </div>
-
-        {/* Background animation */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
-          <HexagonNetwork width={1200} height={600} nodeCount={25} />
-        </div>
-
-        {/* Animated background elements */}
-        <div className="absolute top-1/3 right-1/4 w-64 h-64 rounded-full bg-cyberpink/5 blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 rounded-full bg-cyberpurple/5 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-      </section>
-
-
-      {/* Team Highlights Section */}
-      {/* <section className="section bg-white relative overflow-hidden">
-        <div className="container-custom relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <FloatingElement animationType="slide-up" delay={0.1}>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberpurple/10 text-cyberpurple text-sm font-medium mb-4">
-                <Users className="h-4 w-4 mr-2" />
-                Meet Our Experts
-              </div>
-            </FloatingElement>
-            <FloatingElement animationType="slide-up" delay={0.2}>
-              <h2 className="heading-lg mb-4">Our AI Leadership Team</h2>
-            </FloatingElement>
-            <FloatingElement animationType="slide-up" delay={0.3}>
-              <p className="text-gray-600 text-lg">
-                Led by industry veterans with deep expertise in artificial intelligence and machine learning
-              </p>
-            </FloatingElement>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {teamHighlights.map((member, index) => (
-              <FloatingElement
-                key={index}
-                animationType="slide-up"
-                delay={0.4 + index * 0.1}
-                hoverEffect={true}
-              >
-                <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 h-full">
-                  <div className="relative">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-64 object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-cyberdark/70 to-transparent flex items-end">
-                      <div className="p-6 text-white">
-                        <h3 className="font-bold text-xl">{member.name}</h3>
-                        <p className="opacity-90">{member.role}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="mb-4">
-                      <h4 className="text-sm font-semibold text-gray-500 mb-2">EXPERTISE</h4>
-                      <p className="text-gray-700">{member.expertise}</p>
-                    </div>
-
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-500 mb-2">BACKGROUND</h4>
-                      <p className="text-gray-700">{member.background}</p>
-                    </div>
-                  </div>
-                </div>
-              </FloatingElement>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <FloatingElement animationType="slide-up" delay={0.8} hoverEffect={true}>
-              <Link to="/about" className="button-secondary inline-flex items-center">
-                Meet Our Full Team
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </FloatingElement>
-          </div>
-        </div>
-
-        <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
-          <HexagonNetwork width={1200} height={600} nodeCount={20} />
-        </div>
-
-        <div className="absolute top-1/3 right-1/4 w-64 h-64 rounded-full bg-cyberpink/5 blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 rounded-full bg-cyberpurple/5 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-      </section> */}
-
-      {/* CTA Section */}
-      
-
+      <div className="topline"></div>
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <Learn />
+        <Booking />
+        <ClosingCta />
+      </main>
+      <Footer />
     </div>
   );
 };
 
 export default Index;
-
-
