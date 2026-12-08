@@ -141,6 +141,17 @@ const Footer = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
           <p>© {year} ReelFace. All rights reserved.</p>
+          <p className="mt-4 md:mt-0">
+            Made by{' '}
+            <a
+              href="https://devmithra.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-300 hover:text-white transition-colors"
+            >
+              DevMithra
+            </a>
+          </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <NavLink to="/privacy-policy" className="hover:text-white transition-colors hover:underline">Privacy Policy</NavLink>
             <NavLink to="/terms-of-service" className="hover:text-white transition-colors hover:underline">Terms of Service</NavLink>
