@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import SEO from '@/components/SEO';
-import SiteFooter from '@/components/SiteFooter';
-import { cn } from '@/lib/utils';
-import { CONTACT_EMAIL, openMailto } from '@/utils/mailto';
+import { openMailto } from '@/utils/mailto';
 import { initiateRazorpayBookCheckout, RAZORPAY_BOOK_CONFIG } from '@/utils/razorpayCheckout';
 import './Index.css';
 
@@ -140,7 +138,7 @@ const CourseBookCard = () => {
         <span>Secure checkout via Razorpay</span>
         <span>UPI · Cards · NetBanking</span>
       </div>
-      <div className={cn('rzp-status', status && 'visible')} role="status" aria-live="polite">
+      <div className={status ? 'rzp-status visible' : 'rzp-status'} role="status" aria-live="polite">
         {status}
       </div>
     </aside>
@@ -170,10 +168,7 @@ const Learn = () => (
   </section>
 );
 
-type SubmitState = 'idle' | 'opened';
-
 const BookingForm = () => {
-  const [submitState, setSubmitState] = useState<SubmitState>('idle');
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -198,7 +193,6 @@ const BookingForm = () => {
 
     const enquiry = ['REELFACE BOOKING ENQUIRY', '', `Name / Company: ${name}`, `Email: ${email}`, ...details].join('\n');
     openMailto(BOOKING_SUBJECT, enquiry);
-    setSubmitState('opened');
   };
 
   return (
@@ -276,23 +270,6 @@ const BookingForm = () => {
         <button className="btn" type="submit">Send booking enquiry ↗</button>
         <small>Your email app will open with the enquiry details.</small>
       </div>
-      <div
-        className={cn('form-status', submitState === 'opened' && 'visible')}
-        role="status"
-        aria-live="polite"
-      >
-        {submitState === 'opened' && (
-          <p>
-            Your email app should open with the enquiry filled in. If it doesn't, email{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
-            or WhatsApp{' '}
-            <a href="https://wa.me/919505613553" target="_blank" rel="noopener noreferrer">
-              +91 9505613553
-            </a>
-            .
-          </p>
-        )}
-      </div>
     </form>
   );
 };
@@ -333,6 +310,18 @@ const ClosingCta = () => (
   </section>
 );
 
+const Footer = () => (
+  <footer>
+    <div className="wrap footer-inner">
+      <a className="footer-logo" href="#home">
+        REEL<span>FACE</span>.
+      </a>
+      <span>Brand promotion videos · Advertisement shoots</span>
+      <span>© {new Date().getFullYear()} REELFACE</span>
+    </div>
+  </footer>
+);
+
 const Index = () => {
   return (
     <div className="rf rf-book">
@@ -349,7 +338,7 @@ const Index = () => {
         <Booking />
         <ClosingCta />
       </main>
-      <SiteFooter />
+      <Footer />
     </div>
   );
 };
