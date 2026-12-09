@@ -165,8 +165,8 @@ const Product = () => {
         <div className="container-custom relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow">
-                <span className="mr-2 bg-reelred text-white p-1 rounded-full">
+              <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#131313]/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow border border-white/10">
+                <span className="mr-2 bg-reelred text-white p-1 rounded-none">
                   <Zap className="h-3 w-3" />
                 </span>
                 Next-Generation Video Production Technology
@@ -175,11 +175,11 @@ const Product = () => {
               <h1 className="heading-xl mb-6 relative">
                 <span className="relative inline-block">
                   <span className="relative z-10">Our Video Production Platform</span>
-                  <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-full -z-10 transform -rotate-1"></span>
+                  <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-none -z-10 transform -rotate-1"></span>
                 </span>
               </h1>
 
-              <p className="text-xl text-gray-200 mb-8 max-w-xl">
+              <p className="text-xl text-white/80 mb-8 max-w-xl">
                 A comprehensive video production and content creation platform that transforms your ideas into compelling visual stories through advanced editing tools, automation, and creative insights.
               </p>
 
@@ -192,7 +192,7 @@ const Product = () => {
                 ].map((badge, index) => (
                   <div
                     key={index}
-                    className="inline-flex items-center bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium transform transition-all duration-300 hover:scale-105 hover:bg-white/20"
+                    className="inline-flex items-center bg-[#131313]/10 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium transform transition-all duration-300 hover:scale-105 hover:bg-[#131313]/20 border border-white/10"
                   >
                     <span className="mr-1.5 text-reelred">{badge.icon}</span>
                     {badge.text}
@@ -203,14 +203,14 @@ const Product = () => {
               <div className="flex flex-wrap gap-4">
                 <Link
                   to="/contact"
-                  className="button-primary bg-white hover:bg-gray-100 text-reelred transform transition-all duration-300 hover:scale-105 hover:shadow-lg group"
+                  className="button-primary bg-[#f7f7f5] hover:bg-[#e6e6e4] text-[#090909] transform transition-all duration-300 hover:scale-105 hover:shadow-none group"
                 >
                   Request a Demo
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a
                   href="#features"
-                  className="bg-white/10 hover:bg-white/20 transition-all text-white font-semibold py-3 px-6 rounded-md inline-flex items-center hover:shadow-lg transform hover:-translate-y-1"
+                  className="bg-[#131313]/10 hover:bg-[#131313]/20 transition-all text-white font-semibold py-3 px-6 rounded-none inline-flex items-center hover:shadow-none transform hover:-translate-y-1 border border-white/10"
                 >
                   Explore Features
                   <ChevronDown className="ml-2 h-5 w-5 animate-bounce" />
@@ -224,8 +224,8 @@ const Product = () => {
                 animationType="float"
                 duration={6}
               >
-                <div className="bg-gradient-to-br from-reelred/20 to-reelblack/20 backdrop-blur-sm rounded-2xl p-6 md:p-8 relative z-10 shadow-xl border border-white/10 transform transition-all duration-500 hover:shadow-2xl">
-                  <div className="relative rounded-lg overflow-hidden bg-reelblack/30 shadow-2xl border border-white/10">
+                <div className="bg-gradient-to-br from-reelred/20 to-reelblack/20 backdrop-blur-sm rounded-none p-6 md:p-8 relative z-10 shadow-none border border-white/10 transform transition-all duration-500 hover:shadow-none">
+                  <div className="relative rounded-none overflow-hidden bg-reelblack/30 shadow-none border border-white/10">
                     <LazyImage
                       src={getOptimizedImageUrl("https://images.unsplash.com/photo-1531297484001-80022131f5a1", 1200, 85)}
                       alt="AI Platform Dashboard"
@@ -243,7 +243,7 @@ const Product = () => {
 
                   {/* Small preview images */}
                   <div className="grid grid-cols-3 gap-3 mt-4">
-                    <div className="aspect-square rounded-lg overflow-hidden">
+                    <div className="aspect-square rounded-none overflow-hidden">
                       <LazyImage
                         src={getOptimizedImageUrl("https://images.unsplash.com/photo-1551288049-bebda4e38f71", 400, 85)}
                         alt="Data visualization"
@@ -251,7 +251,7 @@ const Product = () => {
                         fallbackSrc={fallbackImages.product}
                       />
                     </div>
-                    <div className="aspect-square rounded-lg overflow-hidden">
+                    <div className="aspect-square rounded-none overflow-hidden">
                       <LazyImage
                         src={getOptimizedImageUrl("https://images.unsplash.com/photo-1551434678-e076c223a692", 400, 85)}
                         alt="AI development"
@@ -259,7 +259,7 @@ const Product = () => {
                         fallbackSrc={fallbackImages.product}
                       />
                     </div>
-                    <div className="aspect-square rounded-lg overflow-hidden">
+                    <div className="aspect-square rounded-none overflow-hidden">
                       <LazyImage
                         src={getOptimizedImageUrl("https://images.unsplash.com/photo-1581092160607-ee22731c9c78", 400, 85)}
                         alt="Machine learning"
@@ -272,7 +272,7 @@ const Product = () => {
                   {/* Floating tech icons */}
                   <FloatingElement
                     delay={0.7}
-                    className="absolute -top-6 -right-6 bg-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-20"
+                    className="absolute -top-6 -right-6 bg-[#131313] w-12 h-12 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10"
                     animationType="bounce-vertical"
                     duration={4}
                   >
@@ -281,7 +281,7 @@ const Product = () => {
 
                   <FloatingElement
                     delay={1.5}
-                    className="absolute -bottom-4 -left-4 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center z-20"
+                    className="absolute -bottom-4 -left-4 bg-[#131313] w-10 h-10 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10"
                     animationType="bounce-vertical"
                     duration={5}
                   >
@@ -290,7 +290,7 @@ const Product = () => {
 
                   <FloatingElement
                     delay={1.0}
-                    className="absolute -bottom-6 -right-6 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center z-20"
+                    className="absolute -bottom-6 -right-6 bg-[#131313] w-10 h-10 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10"
                     animationType="bounce-vertical"
                     duration={4.5}
                   >
@@ -315,13 +315,13 @@ const Product = () => {
             ].map((stat, index) => (
               <div
                 key={index}
-                className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center transform transition-all duration-300 hover:scale-105 hover:bg-white/15"
+                className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-4 text-center transform transition-all duration-300 hover:scale-105 hover:bg-[#131313]/15 border border-white/10"
               >
                 <div className="text-3xl md:text-4xl font-bold text-white mb-1 flex justify-center">
                   <AnimatedCounter end={stat.value} />
                   <span>{stat.suffix}</span>
                 </div>
-                <p className="text-gray-300 text-sm md:text-base">{stat.label}</p>
+                <p className="text-white/70 text-sm md:text-base">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -345,12 +345,12 @@ const Product = () => {
 
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-reelred/10 text-reelred text-sm font-medium mb-4">
+            <div className="inline-flex items-center px-4 py-2 rounded-none bg-reelred/10 text-reelred text-sm font-medium mb-4">
               <Zap className="h-4 w-4 mr-2" />
               Powerful Capabilities
             </div>
             <h2 className="heading-lg mb-4">Key Platform Features</h2>
-            <p className="text-gray-600 text-lg">
+            <p className="text-white/60 text-lg">
               Our video production platform combines cutting-edge technology with intuitive design to deliver powerful capabilities that transform your content creation process.
             </p>
           </div>
@@ -364,7 +364,7 @@ const Product = () => {
                 hoverEffect={true}
               >
                 <div
-                  className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 transition-all duration-300"
+                  className="bg-[#131313] rounded-none shadow-none border border-white/10 p-8 transition-all duration-300"
                 >
                   <div className="flex items-center mb-6">
                     <div className="w-12 h-12 rounded-full bg-reelred/10 flex items-center justify-center mr-4">
@@ -376,7 +376,7 @@ const Product = () => {
                     <h3 className="text-xl font-bold">{feature.title}</h3>
                   </div>
 
-                  <p className="text-gray-600 mb-6">{feature.description}</p>
+                  <p className="text-white/60 mb-6">{feature.description}</p>
 
                   <ul className="space-y-3">
                     {feature.benefits.map((benefit, idx) => (
@@ -389,10 +389,10 @@ const Product = () => {
                           animationType="fade"
                           className="flex items-start"
                         >
-                          <span className="bg-reelred/10 p-1 rounded-full mr-3 shrink-0 mt-0.5 group-hover:bg-reelred/20 transition-colors">
+                          <span className="bg-reelred/10 p-1 rounded-none mr-3 shrink-0 mt-0.5 group-hover:bg-reelred/20 transition-colors">
                             <Check className="h-4 w-4 text-reelred" />
                           </span>
-                          <span className="text-gray-700 group-hover:text-gray-900 transition-colors">{benefit}</span>
+                          <span className="text-white/80 group-hover:text-[#f7f7f5] transition-colors">{benefit}</span>
                         </FloatingElement>
                       </li>
                     ))}
@@ -403,11 +403,11 @@ const Product = () => {
           </div>
 
           {/* Additional feature highlight */}
-          <div className="mt-20 bg-gradient-to-r from-reelred/10 to-reelblack/10 rounded-2xl p-8 md:p-12">
+          <div className="mt-20 bg-gradient-to-r from-reelred/10 to-reelblack/10 rounded-none p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">Professional-Grade Security</h3>
-                <p className="text-gray-700 mb-6">
+                <h3 className="text-2xl font-bold mb-4 text-[#f7f7f5]">Professional-Grade Security</h3>
+                <p className="text-white/80 mb-6">
                   Our platform is built with security at its core, ensuring your content and data are protected at every level with industry-leading encryption, access controls, and compliance features.
                 </p>
                 <ul className="space-y-3 mb-6">
@@ -436,27 +436,27 @@ const Product = () => {
                   animationType="float"
                   duration={5}
                 >
-                  <div className="bg-white rounded-xl shadow-lg p-6 relative">
+                  <div className="bg-[#131313] rounded-none shadow-none p-6 relative border border-white/10">
                     <LazyImage
                       src={getOptimizedImageUrl("https://images.unsplash.com/photo-1563986768609-322da13575f3", 800, 85)}
                       alt="Enterprise Security"
-                      className="rounded-lg"
+                      className="rounded-none"
                       aspectRatio="aspect-[4/3]"
                       fallbackSrc={fallbackImages.service}
                     />
 
                     <div className="mt-4 grid grid-cols-2 gap-2">
-                      <div className="bg-reelred/10 p-3 rounded-lg flex items-center">
+                      <div className="bg-reelred/10 p-3 rounded-none flex items-center">
                         <Lock className="h-5 w-5 text-reelred mr-2" />
                         <span className="text-sm font-medium">End-to-end encryption</span>
                       </div>
-                      <div className="bg-reelblack/10 p-3 rounded-lg flex items-center">
+                      <div className="bg-reelblack/10 p-3 rounded-none flex items-center">
                         <Shield className="h-5 w-5 text-reelblack mr-2" />
                         <span className="text-sm font-medium">Industry Compliant</span>
                       </div>
                     </div>
 
-                    <div className="absolute -bottom-4 -right-4 bg-reelred text-white p-4 rounded-lg shadow-lg">
+                    <div className="absolute -bottom-4 -right-4 bg-reelred text-white p-4 rounded-none shadow-none">
                       <Shield className="h-8 w-8" />
                     </div>
                   </div>
@@ -468,19 +468,19 @@ const Product = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="section bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+      <section className="section bg-gradient-to-b from-[#131313] to-[#0d0d0d] relative overflow-hidden">
         {/* Background decorative elements */}
         <div className="absolute top-20 right-10 w-72 h-72 rounded-full bg-reelred/5 blur-3xl animate-pulse-slow"></div>
         <div className="absolute bottom-20 left-10 w-72 h-72 rounded-full bg-reelblack/5 blur-3xl animate-pulse-slow animation-delay-1000"></div>
 
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-reelred/10 text-reelred text-sm font-medium mb-4">
+            <div className="inline-flex items-center px-4 py-2 rounded-none bg-reelred/10 text-reelred text-sm font-medium mb-4">
               <Code className="h-4 w-4 mr-2" />
               Implementation Process
             </div>
             <h2 className="heading-lg mb-4">How Our Video Platform Works</h2>
-            <p className="text-gray-600 text-lg">
+            <p className="text-white/60 text-lg">
               Our platform is designed to integrate seamlessly with your existing workflows, providing a smooth transition to professional video production operations.
             </p>
           </div>
@@ -543,7 +543,7 @@ const Product = () => {
                 <div key={index} className="relative">
                   {/* Timeline dot with icon */}
                   <FloatingElement
-                    className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-16 h-16 rounded-full bg-gradient-to-r items-center justify-center shadow-lg z-10"
+                    className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-16 h-16 rounded-full bg-gradient-to-r items-center justify-center shadow-none z-10"
                     animationType="pulse"
                     delay={index * 0.5}
                   >
@@ -560,20 +560,20 @@ const Product = () => {
                         hoverEffect={true}
                       >
                         <div
-                          className={`bg-white p-8 rounded-xl shadow-md border border-gray-100 ${index % 2 !== 0 ? 'md:ml-12' : 'md:mr-12'} transition-all duration-500`}
+                          className={`bg-[#131313] p-8 rounded-none shadow-none border border-white/10 ${index % 2 !== 0 ? 'md:ml-12' : 'md:mr-12'} transition-all duration-500`}
                         >
                           <div className="md:hidden flex items-center mb-4">
                             <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${item.color} flex items-center justify-center mr-3`}>
                               {item.icon}
                             </div>
-                            <h3 className="font-bold text-xl text-gray-900">{item.step}</h3>
+                            <h3 className="font-bold text-xl text-[#f7f7f5]">{item.step}</h3>
                           </div>
 
-                          <h3 className="hidden md:block font-bold text-xl mb-3 text-gray-900">{item.step}</h3>
-                          <p className="text-gray-700 mb-6">{item.description}</p>
+                          <h3 className="hidden md:block font-bold text-xl mb-3 text-[#f7f7f5]">{item.step}</h3>
+                          <p className="text-white/80 mb-6">{item.description}</p>
 
-                          <div className="bg-gray-50 rounded-lg p-4">
-                            <h4 className="font-medium text-gray-900 mb-3">Key Activities:</h4>
+                          <div className="bg-[#0d0d0d] rounded-none p-4">
+                            <h4 className="font-medium text-[#f7f7f5] mb-3">Key Activities:</h4>
                             <ul className="space-y-2">
                               {item.details.map((detail, idx) => (
                                 <FloatingElement
@@ -583,7 +583,7 @@ const Product = () => {
                                 >
                                   <li className="flex items-start">
                                     <Check className="h-5 w-5 text-reelred mr-2 shrink-0 mt-0.5" />
-                                    <span className="text-gray-700">{detail}</span>
+                                    <span className="text-white/80">{detail}</span>
                                   </li>
                                 </FloatingElement>
                               ))}
@@ -601,14 +601,14 @@ const Product = () => {
           </div>
 
           {/* CTA box */}
-          <div className="mt-20 max-w-3xl mx-auto text-center bg-white rounded-xl shadow-md border border-gray-100 p-8">
+          <div className="mt-20 max-w-3xl mx-auto text-center bg-[#131313] rounded-none shadow-none border border-white/10 p-8">
             <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-white/60 mb-6">
               Our team of experts is ready to guide you through the implementation process and help you unlock the full potential of our AI platform.
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center bg-gradient-to-r from-reelred to-reelblack text-white font-semibold py-3 px-8 rounded-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+              className="inline-flex items-center bg-gradient-to-r from-reelred to-reelblack text-white font-semibold py-3 px-8 rounded-none hover:shadow-none transition-all duration-300 transform hover:-translate-y-1"
             >
               Schedule a Consultation
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -626,12 +626,12 @@ const Product = () => {
 
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-reelred/10 text-reelred text-sm font-medium mb-4">
+            <div className="inline-flex items-center px-4 py-2 rounded-none bg-reelred/10 text-reelred text-sm font-medium mb-4">
               <Zap className="h-4 w-4 mr-2" />
               Versatile Solutions
             </div>
             <h2 className="heading-lg mb-4">Industry Applications</h2>
-            <p className="text-gray-600 text-lg">
+            <p className="text-white/60 text-lg">
               Our video production platform delivers transformative value across multiple industries and use cases, helping organizations create compelling content and unlock new creative opportunities.
             </p>
           </div>
@@ -645,7 +645,7 @@ const Product = () => {
                 hoverEffect={true}
               >
                 <div
-                  className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 transition-all duration-300 h-full flex flex-col"
+                  className="bg-[#131313] rounded-none shadow-none border border-white/10 p-6 transition-all duration-300 h-full flex flex-col"
                 >
                   <div className="relative mb-6">
                     <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-reelred/20 to-reelblack/20 rounded-full blur-xl"></div>
@@ -654,7 +654,7 @@ const Product = () => {
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold mb-4 text-gray-900">{useCase.industry}</h3>
+                  <h3 className="text-xl font-bold mb-4 text-[#f7f7f5]">{useCase.industry}</h3>
 
                   <ul className="space-y-3 flex-grow">
                     {useCase.applications.map((app, idx) => (
@@ -664,18 +664,18 @@ const Product = () => {
                         delay={index * 0.2 + idx * 0.1 + 0.3}
                       >
                         <li
-                          className="flex items-start group transition-all duration-300 p-2 hover:bg-gray-50 rounded-lg"
+                          className="flex items-start group transition-all duration-300 p-2 hover:bg-[#0d0d0d] rounded-none"
                         >
-                          <span className="bg-reelred/10 p-1 rounded-full mr-2 shrink-0 mt-0.5 group-hover:bg-reelred/20 transition-colors">
+                          <span className="bg-reelred/10 p-1 rounded-none mr-2 shrink-0 mt-0.5 group-hover:bg-reelred/20 transition-colors">
                             <Check className="h-4 w-4 text-reelred" />
                           </span>
-                          <span className="text-gray-700 group-hover:text-gray-900 transition-colors">{app}</span>
+                          <span className="text-white/80 group-hover:text-[#f7f7f5] transition-colors">{app}</span>
                         </li>
                       </FloatingElement>
                     ))}
                   </ul>
 
-                  <div className="mt-6 pt-4 border-t border-gray-100">
+                  <div className="mt-6 pt-4 border-t border-white/10">
                     <Link
                       to={`/contact?industry=${useCase.industry.toLowerCase().replace(/\s+/g, '-')}`}
                       className="inline-flex items-center text-reelred font-medium hover:text-reelblack transition-colors group"
@@ -690,11 +690,11 @@ const Product = () => {
           </div>
 
           {/* Additional industry highlight */}
-          <div className="mt-20 bg-gradient-to-r from-reelred/5 to-reelblack/5 rounded-2xl p-8 md:p-12">
+          <div className="mt-20 bg-gradient-to-r from-reelred/5 to-reelblack/5 rounded-none p-8 md:p-12">
             <div className="grid md:grid-cols-5 gap-8 items-center">
               <div className="md:col-span-3">
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">Custom Solutions for Every Industry</h3>
-                <p className="text-gray-700 mb-6">
+                <h3 className="text-2xl font-bold mb-4 text-[#f7f7f5]">Custom Solutions for Every Industry</h3>
+                <p className="text-white/80 mb-6">
                   Beyond the industries highlighted above, our video production platform can be tailored to meet the specific needs of virtually any sector. Our team of experts works closely with you to understand your unique challenges and develop custom video solutions that drive real business value.
                 </p>
 
@@ -717,16 +717,16 @@ const Product = () => {
                       description: "Route optimization and predictive maintenance"
                     }
                   ].map((item, idx) => (
-                    <div key={idx} className="bg-white rounded-lg p-4 shadow-sm">
-                      <h4 className="font-bold text-gray-900 mb-2">{item.title}</h4>
-                      <p className="text-gray-600 text-sm">{item.description}</p>
+                    <div key={idx} className="bg-[#131313] rounded-none p-4 shadow-none border border-white/10">
+                      <h4 className="font-bold text-[#f7f7f5] mb-2">{item.title}</h4>
+                      <p className="text-white/60 text-sm">{item.description}</p>
                     </div>
                   ))}
                 </div>
 
                 <Link
                   to="/contact"
-                  className="inline-flex items-center bg-gradient-to-r from-reelred to-reelblack text-white font-semibold py-3 px-6 rounded-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+                  className="inline-flex items-center bg-gradient-to-r from-reelred to-reelblack text-white font-semibold py-3 px-6 rounded-none hover:shadow-none transition-all duration-300 transform hover:-translate-y-1"
                 >
                   Discuss Your Industry Needs
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -739,22 +739,22 @@ const Product = () => {
                   duration={6}
                 >
                   <div className="relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-reelred/20 to-reelblack/20 rounded-xl transform rotate-3"></div>
-                    <div className="relative bg-white rounded-xl shadow-lg p-6 transform -rotate-3">
+                    <div className="absolute inset-0 bg-gradient-to-br from-reelred/20 to-reelblack/20 rounded-none transform rotate-3"></div>
+                    <div className="relative bg-[#131313] rounded-none shadow-none p-6 transform -rotate-3 border border-white/10">
                       <LazyImage
                         src={getOptimizedImageUrl("https://images.unsplash.com/photo-1551434678-e076c223a692", 800, 85)}
                         alt="Custom Industry Solutions"
-                        className="rounded-lg mb-4"
+                        className="rounded-none mb-4"
                         aspectRatio="aspect-[4/3]"
                         fallbackSrc={fallbackImages.service}
                       />
 
                       <div className="grid grid-cols-2 gap-2 mb-4">
-                        <div className="bg-reelred/10 p-2 rounded-lg flex items-center">
+                        <div className="bg-reelred/10 p-2 rounded-none flex items-center">
                           <Brain className="h-4 w-4 text-reelred mr-2" />
                           <span className="text-xs font-medium">Creative-Powered</span>
                         </div>
-                        <div className="bg-reelblack/10 p-2 rounded-lg flex items-center">
+                        <div className="bg-reelblack/10 p-2 rounded-none flex items-center">
                           <Server className="h-4 w-4 text-reelblack mr-2" />
                           <span className="text-xs font-medium">Scalable</span>
                         </div>
@@ -762,12 +762,12 @@ const Product = () => {
 
                       <div className="flex items-center justify-between">
                         <div>
-                          <h4 className="font-bold text-gray-900">Custom Solutions</h4>
-                          <p className="text-gray-600 text-sm">Tailored to your needs</p>
+                          <h4 className="font-bold text-[#f7f7f5]">Custom Solutions</h4>
+                          <p className="text-white/60 text-sm">Tailored to your needs</p>
                         </div>
                         <FloatingElement
                           animationType="pulse"
-                          className="bg-reelred text-white p-2 rounded-full"
+                          className="bg-reelred text-white p-2 rounded-none"
                         >
                           <Zap className="h-6 w-6" />
                         </FloatingElement>
@@ -789,13 +789,13 @@ const Product = () => {
         </div>
 
         {/* Background decorative elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-white/10 blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[#131313]/10 blur-3xl border border-white/10"></div>
+        <div className="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-[#131313]/10 blur-3xl border border-white/10"></div>
 
         <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow">
-              <span className="mr-2 bg-white text-reelred p-1 rounded-full">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#131313]/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow border border-white/10">
+              <span className="mr-2 bg-[#f7f7f5] text-[#090909] p-1 rounded-none">
                 <Zap className="h-3 w-3" />
               </span>
               Limited Time Offer
@@ -806,7 +806,7 @@ const Product = () => {
               Contact us today to schedule a demo and discover how our video production platform can drive creativity and engagement for your brand.
             </p>
 
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-8 max-w-2xl mx-auto">
+            <div className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-6 mb-8 max-w-2xl mx-auto border border-white/10">
               <div className="grid sm:grid-cols-3 gap-4 text-center">
                 {[
                   { value: "30", label: "Day Free Trial" },
@@ -829,7 +829,7 @@ const Product = () => {
               >
                 <Link
                   to="/contact"
-                  className="bg-white text-reelred font-semibold py-3 px-8 rounded-md hover:bg-gray-100 transition-all duration-300 group"
+                  className="bg-[#f7f7f5] text-[#090909] font-semibold py-3 px-8 rounded-none hover:bg-[#e6e6e4] transition-all duration-300 group"
                 >
                   Request a Demo
                   <ArrowRight className="ml-2 h-5 w-5 inline group-hover:translate-x-1 transition-transform" />
@@ -843,7 +843,7 @@ const Product = () => {
               >
                 <Link
                   to="/services"
-                  className="bg-transparent border border-white text-white font-semibold py-3 px-8 rounded-md hover:bg-white/10 transition-all duration-300"
+                  className="bg-transparent border border-white text-white font-semibold py-3 px-8 rounded-none hover:bg-[#131313]/10 transition-all duration-300"
                 >
                   Explore Our Services
                 </Link>

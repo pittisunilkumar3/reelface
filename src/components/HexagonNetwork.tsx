@@ -39,7 +39,7 @@ const HexagonNetwork: React.FC<HexagonNetworkProps> = ({
     };
     
     const nodes: Node[] = [];
-    const colors = ['#FFA54F', '#FF1493', '#9932CC', '#800080'];
+    const colors = ['#e32636', '#bd1726', '#f7f7f5', '#a5a5a5'];
     
     for (let i = 0; i < nodeCount; i++) {
       nodes.push({

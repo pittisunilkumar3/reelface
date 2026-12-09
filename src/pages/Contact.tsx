@@ -79,23 +79,23 @@ const FAQSection = () => {
   return (
     <div className="max-w-4xl mx-auto">
       {faqs.map((faq, index) => (
-        <div key={index} className="mb-4 bg-gray-50 rounded-xl overflow-hidden hover:shadow-md transition-all duration-300">
+        <div key={index} className="mb-4 bg-[#0d0d0d] rounded-none overflow-hidden hover:shadow-none transition-all duration-300">
           <button
             onClick={() => toggleFAQ(index)}
-            className="w-full text-left p-6 focus:outline-none focus:ring-2 focus:ring-reelred/50 rounded-xl"
+            className="w-full text-left p-6 focus:outline-none focus:ring-2 focus:ring-reelred/50 rounded-none"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-start">
                 <div className="mr-4 mt-1 text-reelred">
                   <HelpCircle className="h-5 w-5" />
                 </div>
-                <h3 className="font-semibold text-lg text-gray-800 pr-4">
+                <h3 className="font-semibold text-lg text-white/90 pr-4">
                   {faq.question}
                 </h3>
               </div>
               <div className="flex-shrink-0">
                 <ChevronDown
-                  className={`h-5 w-5 text-gray-500 transition-transform duration-300 ${
+                  className={`h-5 w-5 text-[#a5a5a5] transition-transform duration-300 ${
                     openFAQ === index ? 'transform rotate-180' : ''
                   }`}
                 />
@@ -107,7 +107,7 @@ const FAQSection = () => {
             openFAQ === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
           }`}>
             <div className="px-6 pb-6">
-              <div className="ml-9 text-gray-600 leading-relaxed">
+              <div className="ml-9 text-white/60 leading-relaxed">
                 {faq.answer}
               </div>
             </div>
@@ -143,7 +143,7 @@ const Contact = () => {
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
           <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-reelwhite/10 blur-3xl animate-pulse-slow"></div>
           <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-reelred/20 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-white/10 blur-2xl animate-pulse-slow animation-delay-2000"></div>
+          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-[#131313]/10 blur-2xl animate-pulse-slow animation-delay-2000 border border-white/10"></div>
         </div>
 
         {/* Hexagon Network Animation */}
@@ -154,8 +154,8 @@ const Contact = () => {
         <div className="container-custom relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow">
-                <span className="mr-2 bg-white text-reelred p-1 rounded-full">
+              <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#131313]/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow border border-white/10">
+                <span className="mr-2 bg-[#f7f7f5] text-[#090909] p-1 rounded-none">
                   <Sparkles className="h-3 w-3" />
                 </span>
                 24/7 Customer Support
@@ -164,7 +164,7 @@ const Contact = () => {
               <h1 className="heading-xl mb-6 relative">
                 <span className="relative inline-block">
                   <span className="relative z-10">Contact Us</span>
-                  <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-full -z-10 transform -rotate-1"></span>
+                  <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-none -z-10 transform -rotate-1"></span>
                 </span>
               </h1>
 
@@ -182,7 +182,7 @@ const Contact = () => {
                 ].map((badge, index) => (
                   <div
                     key={index}
-                    className="inline-flex items-center bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium transform transition-all duration-300 hover:scale-105 hover:bg-white/20"
+                    className="inline-flex items-center bg-[#131313]/10 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium transform transition-all duration-300 hover:scale-105 hover:bg-[#131313]/20 border border-white/10"
                   >
                     <span className="mr-1.5 text-white">{badge.icon}</span>
                     {badge.text}
@@ -198,14 +198,14 @@ const Contact = () => {
                       formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                   }}
-                  className="bg-white text-reelred hover:bg-gray-100 font-semibold py-3 px-6 rounded-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg group inline-flex items-center"
+                  className="bg-[#f7f7f5] text-[#090909] hover:bg-[#e6e6e4] font-semibold py-3 px-6 rounded-none transform transition-all duration-300 hover:scale-105 hover:shadow-none group inline-flex items-center"
                 >
                   Fill Out Form
                   <ChevronDown className="ml-2 h-5 w-5 animate-bounce" />
                 </button>
                 <a
                   href="tel:+91 9505613553"
-                  className="bg-white/10 hover:bg-white/20 transition-all text-white font-semibold py-3 px-6 rounded-md inline-flex items-center hover:shadow-lg transform hover:-translate-y-1"
+                  className="bg-[#131313]/10 hover:bg-[#131313]/20 transition-all text-white font-semibold py-3 px-6 rounded-none inline-flex items-center hover:shadow-none transform hover:-translate-y-1 border border-white/10"
                 >
                   <Phone className="mr-2 h-5 w-5" />
                   Whatsapp Us
@@ -214,9 +214,9 @@ const Contact = () => {
 
               {/* Quick contact info */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12">
-                <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 transform transition-all duration-300 hover:bg-white/15">
+                <div className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-4 transform transition-all duration-300 hover:bg-[#131313]/15 border border-white/10">
                   <div className="flex items-center">
-                    <div className="bg-white/10 p-2 rounded-full mr-3">
+                    <div className="bg-[#131313]/10 p-2 rounded-none mr-3 border border-white/10">
                       <Mail className="h-5 w-5 text-white" />
                     </div>
                     <div>
@@ -228,9 +228,9 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 transform transition-all duration-300 hover:bg-white/15">
+                <div className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-4 transform transition-all duration-300 hover:bg-[#131313]/15 border border-white/10">
                   <div className="flex items-center">
-                    <div className="bg-white/10 p-2 rounded-full mr-3">
+                    <div className="bg-[#131313]/10 p-2 rounded-none mr-3 border border-white/10">
                       <Phone className="h-5 w-5 text-white" />
                     </div>
                     <div>
@@ -252,8 +252,8 @@ const Contact = () => {
                   <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-reelblack/20 rounded-full blur-xl"></div>
 
                   {/* Contact image */}
-                  <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-6 relative z-10 shadow-xl border border-white/10">
-                    <div className="rounded-xl overflow-hidden">
+                  <div className="bg-gradient-to-br from-[#131313]/10 to-[#131313]/5 backdrop-blur-sm rounded-none p-6 relative z-10 shadow-none border border-white/10">
+                    <div className="rounded-none overflow-hidden">
                       <LazyImage
                         src={getOptimizedImageUrl("https://images.unsplash.com/photo-1600880292203-757bb62b4baf", 800, 85)}
                         alt="Customer support team"
@@ -262,9 +262,9 @@ const Contact = () => {
                     </div>
 
                     {/* Support team info */}
-                    <div className="mt-6 bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                    <div className="mt-6 bg-[#131313]/10 backdrop-blur-sm rounded-none p-4 border border-white/10">
                       <div className="flex items-center">
-                        <div className="bg-reelred/20 p-3 rounded-full mr-4">
+                        <div className="bg-reelred/20 p-3 rounded-none mr-4">
                           <Headphones className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -281,7 +281,7 @@ const Contact = () => {
                         { icon: <Users className="h-4 w-4" />, text: "Expert Team" },
                         { icon: <Clock className="h-4 w-4" />, text: "Fast Response" }
                       ].map((item, index) => (
-                        <div key={index} className="bg-white/10 rounded-lg p-2 text-center">
+                        <div key={index} className="bg-[#131313]/10 rounded-none p-2 text-center border border-white/10">
                           <div className="flex justify-center mb-1 text-white/80">
                             {item.icon}
                           </div>
@@ -292,11 +292,11 @@ const Contact = () => {
                   </div>
 
                   {/* Floating elements */}
-                  <FloatingElement delay={0.7} className="absolute -top-4 -right-4 bg-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-20">
+                  <FloatingElement delay={0.7} className="absolute -top-4 -right-4 bg-[#131313] w-12 h-12 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10">
                     <MessageSquare className="h-6 w-6 text-reelred" />
                   </FloatingElement>
 
-                  <FloatingElement delay={1.5} className="absolute -bottom-4 -left-4 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center z-20">
+                  <FloatingElement delay={1.5} className="absolute -bottom-4 -left-4 bg-[#131313] w-10 h-10 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10">
                     <Building className="h-5 w-5 text-reelblack" />
                   </FloatingElement>
                 </div>
@@ -318,55 +318,55 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
               <h2 className="heading-md mb-6">Get in Touch</h2>
-              <p className="text-gray-600 mb-8">
+              <p className="text-white/60 mb-8">
                 Fill out the form below and we'll get back to you as soon as possible.
                 Our team is ready to answer your questions and discuss how we can help with your AI initiatives.
               </p>
 
               <div className="space-y-6 mb-8">
                 <div className="flex items-start">
-                  <div className="bg-aipurple/10 p-3 rounded-full mr-4">
+                  <div className="bg-aipurple/10 p-3 rounded-none mr-4">
                     <Mail className="h-6 w-6 text-aipurple" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Email</h3>
-                    <a href="mailto:info@aicompany.com" className="text-gray-600 hover:text-aipurple">
+                    <a href="mailto:info@aicompany.com" className="text-white/60 hover:text-aipurple">
                       thereelface@gmail.com
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start">
-                  <div className="bg-aipurple/10 p-3 rounded-full mr-4">
+                  <div className="bg-aipurple/10 p-3 rounded-none mr-4">
                     <Phone className="h-6 w-6 text-aipurple" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Phone</h3>
-                    <a href="tel:+919505613553" className="text-gray-600 hover:text-aipurple">
+                    <a href="tel:+919505613553" className="text-white/60 hover:text-aipurple">
                       +91 9505613553
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start">
-                  <div className="bg-aipurple/10 p-3 rounded-full mr-4">
+                  <div className="bg-aipurple/10 p-3 rounded-none mr-4">
                     <MapPin className="h-6 w-6 text-aipurple" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Office</h3>
-                    <address className="text-gray-600 not-italic">
+                    <address className="text-white/60 not-italic">
                       Hyderabad, Telangana<br />
                     </address>
                   </div>
                 </div>
 
                 <div className="flex items-start">
-                  <div className="bg-aipurple/10 p-3 rounded-full mr-4">
+                  <div className="bg-aipurple/10 p-3 rounded-none mr-4">
                     <Clock className="h-6 w-6 text-aipurple" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Hours</h3>
-                    <p className="text-gray-600">
+                    <p className="text-white/60">
                       Monday - Friday: 9:00 AM - 6:00 PM PST<br />
                       Saturday - Sunday: Closed
                     </p>
@@ -384,11 +384,11 @@ const Contact = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="section bg-white">
+      <section className="section bg-[#131313]">
         <div className="container-custom">
           <div className="text-center mb-12">
             <h2 className="heading-md mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-600 max-w-3xl mx-auto">
+            <p className="text-white/60 max-w-3xl mx-auto">
               Get answers to common questions about our video production services, brand face solutions, and how we can help elevate your content strategy.
             </p>
           </div>
@@ -396,7 +396,7 @@ const Contact = () => {
           <FAQSection />
 
           <div className="text-center mt-10">
-            <p className="text-gray-600 mb-4">Still have questions about our services?</p>
+            <p className="text-white/60 mb-4">Still have questions about our services?</p>
             <button
               onClick={() => {
                 const formSection = document.getElementById('contact-form');
@@ -418,7 +418,7 @@ const Contact = () => {
         <div className="container-custom">
           <div className="text-center mb-12">
             <h2 className="heading-md mb-4">Why Choose ReelFace</h2>
-            <p className="text-gray-600 max-w-3xl mx-auto">
+            <p className="text-white/60 max-w-3xl mx-auto">
               We don't just create content – we become the authentic face of your brand, delivering professional video production that drives real engagement and builds lasting connections with your audience.
             </p>
           </div>
@@ -456,12 +456,12 @@ const Contact = () => {
                 description: "From Instagram Reels to TikTok, YouTube Shorts to LinkedIn videos, we optimize content for each platform's unique requirements and audience behaviors."
               }
             ].map((feature, index) => (
-              <div key={index} className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 group">
-                <div className="bg-gradient-to-r from-reelred/20 to-reelblack/20 p-4 rounded-full inline-flex mb-4 group-hover:from-reelred group-hover:to-reelblack group-hover:text-white transition-all duration-300">
+              <div key={index} className="bg-[#131313] rounded-none p-6 shadow-none hover:shadow-none transition-all duration-300 group border border-white/10">
+                <div className="bg-gradient-to-r from-reelred/20 to-reelblack/20 p-4 rounded-none inline-flex mb-4 group-hover:from-reelred group-hover:to-reelblack group-hover:text-white transition-all duration-300">
                   {feature.icon}
                 </div>
                 <h3 className="font-semibold text-lg mb-2">{feature.title}</h3>
-                <p className="text-gray-600">{feature.description}</p>
+                <p className="text-white/60">{feature.description}</p>
               </div>
             ))}
           </div>

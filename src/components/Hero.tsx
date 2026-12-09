@@ -41,7 +41,7 @@ const TypingAnimation = ({ texts, typingSpeed = 150, deletingSpeed = 75, pauseTi
   }, [currentText, currentTextIndex, isDeleting, texts, typingSpeed, deletingSpeed, pauseTime]);
 
   return (
-    <span className="text-gradient bg-gradient-to-r from-reelred-500 to-reelblack-800">
+    <span className="text-gradient bg-gradient-to-r from-reelred-400 to-reelred-600">
       {currentText}
       <span className="animate-pulse">|</span>
     </span>
@@ -90,23 +90,23 @@ const Hero = () => {
   ];
 
   const techIcons = [
-    { icon: <Brain className="h-6 w-6" />, color: "text-reelred-500", bgColor: "bg-reelred-50" },
-    { icon: <Zap className="h-6 w-6" />, color: "text-reelblack-800", bgColor: "bg-reelblack-50" },
-    { icon: <Code className="h-6 w-6" />, color: "text-reelwhite-800", bgColor: "bg-reelwhite-50" },
-    { icon: <Server className="h-6 w-6" />, color: "text-blue-500", bgColor: "bg-blue-500/10" },
-    { icon: <Database className="h-6 w-6" />, color: "text-green-500", bgColor: "bg-green-500/10" },
-    { icon: <Globe className="h-6 w-6" />, color: "text-indigo-500", bgColor: "bg-indigo-500/10" },
-    { icon: <Cpu className="h-6 w-6" />, color: "text-red-500", bgColor: "bg-red-500/10" },
-    { icon: <Lock className="h-6 w-6" />, color: "text-yellow-500", bgColor: "bg-yellow-500/10" }
+    { icon: <Brain className="h-6 w-6" />, color: "text-reelred-500", bgColor: "bg-reelred-500/10" },
+    { icon: <Zap className="h-6 w-6" />, color: "text-white/80", bgColor: "bg-reelblack-50" },
+    { icon: <Code className="h-6 w-6" />, color: "text-reelwhite-800", bgColor: "bg-[#131313]/5" },
+    { icon: <Server className="h-6 w-6" />, color: "text-reelred-500", bgColor: "bg-reelred-500/10" },
+    { icon: <Database className="h-6 w-6" />, color: "text-white/70", bgColor: "bg-reelred-600/10" },
+    { icon: <Globe className="h-6 w-6" />, color: "text-reelred-500", bgColor: "bg-reelred-500/10" },
+    { icon: <Cpu className="h-6 w-6" />, color: "text-reelred-500", bgColor: "bg-reelred-500/10" },
+    { icon: <Lock className="h-6 w-6" />, color: "text-reelred-500", bgColor: "bg-reelred-500/10" }
   ];
 
   return (
-    <section className="bg-gradient-to-r from-reelwhite-50 to-reelblack-50 pt-16 pb-20 lg:pt-28 lg:pb-32 overflow-hidden relative">
+    <section className="bg-gradient-to-r from-[#131313] to-reelblack-50 pt-16 pb-20 lg:pt-28 lg:pb-32 overflow-hidden relative">
       {/* Background decorative elements with animation */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-reelred-100 blur-3xl animate-pulse-slow"></div>
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-reelred-500/15 blur-3xl animate-pulse-slow"></div>
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-reelblack-100 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-        <div className="absolute top-2/3 left-1/3 w-40 h-40 rounded-full bg-reelwhite-100 blur-2xl animate-pulse-slow animation-delay-2000"></div>
+        <div className="absolute top-2/3 left-1/3 w-40 h-40 rounded-full bg-[#131313]/10 blur-2xl animate-pulse-slow animation-delay-2000 border border-white/10"></div>
       </div>
 
       <div className="container-custom relative z-10">
@@ -150,7 +150,7 @@ const Hero = () => {
             delay={0.2}
             className="relative"
           >
-            <p className="text-xl mb-8 text-gray-700 max-w-3xl mx-auto leading-relaxed text-center">
+            <p className="text-xl mb-8 text-white/80 max-w-3xl mx-auto leading-relaxed text-center">
               Providing a dedicated, exclusive, and conversion-focused on-screen presence that helps your brand tell stories audiences remember and that drive results.
             </p>
           </FloatingElement>
@@ -163,9 +163,9 @@ const Hero = () => {
           >
             <div className="flex flex-wrap justify-center gap-6 mb-8">
               {features.slice(0, 3).map((feature, index) => (
-                <div key={index} className="flex items-center bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                <div key={index} className="flex items-center bg-[#131313]/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-none border border-white/10">
                   <span className="text-reelred-500 mr-2">{feature.icon}</span>
-                  <span className="text-gray-700 font-medium text-sm">{feature.text}</span>
+                  <span className="text-white/80 font-medium text-sm">{feature.text}</span>
                 </div>
               ))}
             </div>
@@ -225,7 +225,7 @@ const Hero = () => {
                   animationType="float"
                   delay={0.7 + index * 0.1}
                   duration={4 + index * 0.5}
-                  className={`${tech.bgColor} p-3 rounded-xl ${tech.color} hover:scale-110 transition-transform duration-300 cursor-pointer`}
+                  className={`${tech.bgColor} p-3 rounded-none ${tech.color} hover:scale-110 transition-transform duration-300 cursor-pointer`}
                 >
                   {tech.icon}
                 </FloatingElement>
@@ -249,7 +249,7 @@ const Hero = () => {
       {/* Scroll indicator */}
       <FloatingElement
         animationType="bounce-vertical"
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-gray-500"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-[#a5a5a5]"
       >
         <span className="text-sm font-medium mb-2">Scroll Down</span>
         <ChevronDown className="h-5 w-5" />

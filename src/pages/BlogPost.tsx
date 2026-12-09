@@ -167,7 +167,7 @@ const BlogPost = () => {
       <section className="pt-20 pb-10 bg-gradient-to-r from-cyberpink/5 to-cyberpurple/5">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <Link to="/blog" className="inline-flex items-center text-gray-600 hover:text-cyberpink mb-6">
+            <Link to="/blog" className="inline-flex items-center text-white/60 hover:text-cyberpink mb-6">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Blog
             </Link>
@@ -175,7 +175,7 @@ const BlogPost = () => {
             <div className="flex flex-wrap gap-2 mb-4">
               <Link 
                 to={`/blog?category=${post.category}`} 
-                className="bg-cyberpink text-white text-sm px-3 py-1 rounded-full hover:bg-cyberpink/90"
+                className="bg-cyberpink text-white text-sm px-3 py-1 rounded-none hover:bg-cyberpink/90"
               >
                 {post.category}
               </Link>
@@ -183,7 +183,7 @@ const BlogPost = () => {
                 <Link 
                   key={index}
                   to={`/blog?tag=${tag}`}
-                  className="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full hover:bg-gray-200"
+                  className="bg-[#131313] text-white/80 text-sm px-3 py-1 rounded-none hover:bg-[#1a1a1a] border border-white/10"
                 >
                   {tag}
                 </Link>
@@ -192,7 +192,7 @@ const BlogPost = () => {
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">{post.title}</h1>
 
-            <div className="flex items-center flex-wrap gap-4 text-sm text-gray-600 mb-8">
+            <div className="flex items-center flex-wrap gap-4 text-sm text-white/60 mb-8">
               <div className="flex items-center">
                 <Clock className="h-4 w-4 mr-1" />
                 <span>{post.readTime}</span>
@@ -220,7 +220,7 @@ const BlogPost = () => {
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8">
               {/* Featured Image */}
-              <div className="rounded-xl overflow-hidden mb-8">
+              <div className="rounded-none overflow-hidden mb-8">
                 <LazyImage
                   src={getOptimizedImageUrl(post.image, 1200, 85)}
                   alt={post.title}
@@ -230,14 +230,14 @@ const BlogPost = () => {
               </div>
 
               {/* Author Info */}
-              <div className="flex items-center mb-8 p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center mb-8 p-4 bg-[#0d0d0d] rounded-none">
                 <Avatar className="h-12 w-12 mr-4 border-2 border-cyberpink">
                   <AvatarImage src={post.author.image} alt={post.author.name} />
                   <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
                   <div className="font-medium">{post.author.name}</div>
-                  <div className="text-sm text-gray-500">{post.author.role}</div>
+                  <div className="text-sm text-[#a5a5a5]">{post.author.role}</div>
                 </div>
               </div>
 
@@ -245,7 +245,7 @@ const BlogPost = () => {
               <article className="prose prose-lg max-w-none mb-10" dangerouslySetInnerHTML={{ __html: post.content }} />
 
               {/* Article Footer */}
-              <div className="border-t border-gray-200 pt-6 mt-10">
+              <div className="border-t border-white/10 pt-6 mt-10">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
                     <Button variant="outline" size="sm" className="flex items-center gap-2">
@@ -258,26 +258,26 @@ const BlogPost = () => {
                     </Button>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-gray-500">Share:</span>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-blue-100 text-blue-600">
+                    <span className="text-sm text-[#a5a5a5]">Share:</span>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-none bg-[#131313]/5 text-reelred-400 border border-white/10">
                       <Facebook className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-sky-100 text-sky-500">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-none bg-[#131313]/5 text-reelred-500 border border-white/10">
                       <Twitter className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-blue-100 text-blue-700">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-none bg-[#131313]/5 text-reelred-400 border border-white/10">
                       <Linkedin className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-gray-100 text-gray-700">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-none bg-[#131313] text-white/80 border border-white/10">
                       <Mail className="h-4 w-4" />
                     </Button>
                     <Button 
                       variant="ghost" 
                       size="icon" 
-                      className="h-8 w-8 rounded-full bg-gray-100 text-gray-700"
+                      className="h-8 w-8 rounded-none bg-[#131313] text-white/80 border border-white/10"
                       onClick={handleCopyLink}
                     >
-                      {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                      {copied ? <Check className="h-4 w-4 text-white/70" /> : <Copy className="h-4 w-4" />}
                     </Button>
                   </div>
                 </div>
@@ -296,7 +296,7 @@ const BlogPost = () => {
                   <TabsContent value="comments">
                     <div className="space-y-6">
                       {/* This would be populated with actual comments in a real app */}
-                      <div className="bg-gray-50 p-4 rounded-lg">
+                      <div className="bg-[#0d0d0d] p-4 rounded-none">
                         <div className="flex items-start gap-4">
                           <Avatar>
                             <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100" />
@@ -305,23 +305,23 @@ const BlogPost = () => {
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-1">
                               <div className="font-medium">John Doe</div>
-                              <div className="text-xs text-gray-500">2 days ago</div>
+                              <div className="text-xs text-[#a5a5a5]">2 days ago</div>
                             </div>
-                            <p className="text-gray-700 mb-2">
+                            <p className="text-white/80 mb-2">
                               Great article! I've been implementing some of these AI solutions in my company and the results have been impressive.
                             </p>
                             <div className="flex items-center gap-4 text-sm">
-                              <button className="text-gray-500 hover:text-cyberpink flex items-center gap-1">
+                              <button className="text-[#a5a5a5] hover:text-cyberpink flex items-center gap-1">
                                 <ThumbsUp className="h-3 w-3" />
                                 <span>12</span>
                               </button>
-                              <button className="text-gray-500 hover:text-cyberpink">Reply</button>
+                              <button className="text-[#a5a5a5] hover:text-cyberpink">Reply</button>
                             </div>
                           </div>
                         </div>
                       </div>
                       
-                      <div className="bg-gray-50 p-4 rounded-lg">
+                      <div className="bg-[#0d0d0d] p-4 rounded-none">
                         <div className="flex items-start gap-4">
                           <Avatar>
                             <AvatarImage src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=100" />
@@ -330,17 +330,17 @@ const BlogPost = () => {
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-1">
                               <div className="font-medium">Alice Smith</div>
-                              <div className="text-xs text-gray-500">5 days ago</div>
+                              <div className="text-xs text-[#a5a5a5]">5 days ago</div>
                             </div>
-                            <p className="text-gray-700 mb-2">
+                            <p className="text-white/80 mb-2">
                               I'd love to see more examples of how small businesses can leverage AI without breaking the bank. Any suggestions?
                             </p>
                             <div className="flex items-center gap-4 text-sm">
-                              <button className="text-gray-500 hover:text-cyberpink flex items-center gap-1">
+                              <button className="text-[#a5a5a5] hover:text-cyberpink flex items-center gap-1">
                                 <ThumbsUp className="h-3 w-3" />
                                 <span>8</span>
                               </button>
-                              <button className="text-gray-500 hover:text-cyberpink">Reply</button>
+                              <button className="text-[#a5a5a5] hover:text-cyberpink">Reply</button>
                             </div>
                           </div>
                         </div>
@@ -352,7 +352,7 @@ const BlogPost = () => {
                     <form onSubmit={handleCommentSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                          <label htmlFor="name" className="block text-sm font-medium text-white/80 mb-1">Name</label>
                           <Input 
                             id="name" 
                             value={commentName}
@@ -361,7 +361,7 @@ const BlogPost = () => {
                           />
                         </div>
                         <div>
-                          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                          <label htmlFor="email" className="block text-sm font-medium text-white/80 mb-1">Email</label>
                           <Input 
                             id="email" 
                             type="email"
@@ -372,7 +372,7 @@ const BlogPost = () => {
                         </div>
                       </div>
                       <div>
-                        <label htmlFor="comment" className="block text-sm font-medium text-gray-700 mb-1">Comment</label>
+                        <label htmlFor="comment" className="block text-sm font-medium text-white/80 mb-1">Comment</label>
                         <Textarea 
                           id="comment" 
                           rows={5}
@@ -392,7 +392,7 @@ const BlogPost = () => {
 
             <div className="lg:col-span-4">
               {/* Author Bio */}
-              <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
+              <div className="bg-[#131313] rounded-none shadow-none p-6 mb-8 border border-white/10">
                 <h3 className="text-xl font-bold mb-4">About the Author</h3>
                 <div className="flex items-center mb-4">
                   <Avatar className="h-16 w-16 mr-4 border-2 border-cyberpink">
@@ -404,21 +404,21 @@ const BlogPost = () => {
                     <div className="text-cyberpink">{post.author.role}</div>
                   </div>
                 </div>
-                <p className="text-gray-600 mb-4">{post.author.bio}</p>
+                <p className="text-white/60 mb-4">{post.author.bio}</p>
                 <Button variant="outline" className="w-full">
                   View All Posts
                 </Button>
               </div>
 
               {/* Related Posts */}
-              <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
+              <div className="bg-[#131313] rounded-none shadow-none p-6 mb-8 border border-white/10">
                 <h3 className="text-xl font-bold mb-4">Related Articles</h3>
                 <div className="space-y-4">
                   {relatedPosts.length > 0 ? (
                     relatedPosts.map((relatedPost, index) => (
                       <Link key={index} to={`/blog/${relatedPost.id}`} className="block group">
                         <div className="flex items-start gap-3">
-                          <div className="flex-shrink-0 w-20 h-20 rounded-md overflow-hidden">
+                          <div className="flex-shrink-0 w-20 h-20 rounded-none overflow-hidden">
                             <LazyImage
                               src={getOptimizedImageUrl(relatedPost.image, 200, 85)}
                               alt={relatedPost.title}
@@ -426,10 +426,10 @@ const BlogPost = () => {
                             />
                           </div>
                           <div>
-                            <h4 className="font-medium text-gray-800 group-hover:text-cyberpink transition-colors line-clamp-2">
+                            <h4 className="font-medium text-white/90 group-hover:text-cyberpink transition-colors line-clamp-2">
                               {relatedPost.title}
                             </h4>
-                            <div className="flex items-center text-xs text-gray-500 mt-1">
+                            <div className="flex items-center text-xs text-[#a5a5a5] mt-1">
                               <Calendar className="h-3 w-3 mr-1" />
                               <span>{relatedPost.date}</span>
                             </div>
@@ -438,15 +438,15 @@ const BlogPost = () => {
                       </Link>
                     ))
                   ) : (
-                    <p className="text-gray-500">No related articles found.</p>
+                    <p className="text-[#a5a5a5]">No related articles found.</p>
                   )}
                 </div>
               </div>
 
               {/* Newsletter Signup */}
-              <div className="bg-gradient-to-r from-cyberpink/10 to-cyberpurple/10 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-cyberpink/10 to-cyberpurple/10 rounded-none p-6">
                 <h3 className="text-xl font-bold mb-2">Subscribe to Our Newsletter</h3>
-                <p className="text-gray-600 mb-4">Get the latest articles and industry updates delivered to your inbox.</p>
+                <p className="text-white/60 mb-4">Get the latest articles and industry updates delivered to your inbox.</p>
                 <div className="space-y-3">
                   <Input
                     type="email"
@@ -463,7 +463,7 @@ const BlogPost = () => {
       </section>
 
       {/* More Articles Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-[#0d0d0d]">
         <div className="container-custom">
           <div className="flex items-center justify-between mb-10">
             <h2 className="text-2xl font-bold">More Articles</h2>
@@ -478,7 +478,7 @@ const BlogPost = () => {
               <FloatingElement
                 key={index}
                 delay={index * 0.1}
-                className="bg-white rounded-xl shadow-sm overflow-hidden"
+                className="bg-[#131313] rounded-none shadow-none overflow-hidden border border-white/10"
               >
                 <Link to={`/blog/${post.id}`} className="block group">
                   <div className="aspect-[16/9] relative overflow-hidden">
@@ -487,19 +487,19 @@ const BlogPost = () => {
                       alt={post.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute top-4 right-4 bg-cyberpink text-white text-xs font-medium px-2 py-1 rounded-full">
+                    <div className="absolute top-4 right-4 bg-cyberpink text-white text-xs font-medium px-2 py-1 rounded-none">
                       {post.category}
                     </div>
                   </div>
                   <div className="p-6">
-                    <div className="flex items-center text-sm text-gray-500 mb-2">
+                    <div className="flex items-center text-sm text-[#a5a5a5] mb-2">
                       <Calendar className="h-4 w-4 mr-1" />
                       <span>{post.date}</span>
                     </div>
                     <h3 className="text-xl font-bold mb-2 group-hover:text-cyberpink transition-colors">
                       {post.title}
                     </h3>
-                    <p className="text-gray-600 mb-4 line-clamp-2">
+                    <p className="text-white/60 mb-4 line-clamp-2">
                       {post.excerpt}
                     </p>
                     <div className="inline-flex items-center text-cyberpink font-medium">

@@ -5,7 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/SiteFooter";
 import ScrollToTop from "@/components/ScrollToTop";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
@@ -27,14 +27,14 @@ const queryClient = new QueryClient();
 
 // Every page except the home page shares the navbar + footer chrome.
 const SiteLayout = () => (
-  <div className="flex flex-col min-h-screen">
+  <div className="rf flex flex-col min-h-screen">
     <Navbar />
     <main className="flex-grow">
       <ErrorBoundary>
         <Outlet />
       </ErrorBoundary>
     </main>
-    <Footer />
+    <SiteFooter />
   </div>
 );
 

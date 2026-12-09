@@ -92,19 +92,19 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8">
+    <div className="bg-[#131313] rounded-none shadow-none border border-white/10 p-6 md:p-8">
       {isSubmitted ? (
         <div className="text-center py-8">
-          <div className="bg-green-100 rounded-full p-3 inline-flex items-center justify-center mb-4">
-            <Check className="h-8 w-8 text-green-600" />
+          <div className="bg-[#131313]/5 rounded-none p-3 inline-flex items-center justify-center mb-4 border border-white/10">
+            <Check className="h-8 w-8 text-white/70" />
           </div>
           <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
-          <p className="text-gray-600 mb-6">
+          <p className="text-white/60 mb-6">
             Thank you for reaching out. We'll get back to you shortly.
           </p>
           <Button
             onClick={() => setIsSubmitted(false)}
-            className="bg-gray-100 text-gray-800 hover:bg-gray-200"
+            className="bg-[#131313] text-white/90 hover:bg-[#1a1a1a]"
           >
             Send Another Message
           </Button>

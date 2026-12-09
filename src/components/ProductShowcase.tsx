@@ -18,14 +18,14 @@ const ProductShowcase = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="heading-lg mb-6">Our Digital <span className="text-cyberblue">Wellness Platform</span></h2>
-            <p className="text-gray-700 mb-8 text-lg">
+            <p className="text-white/80 mb-8 text-lg">
               Our flagship platform combines digital wellness tools with robust cybersecurity solutions, helping you maintain a healthy relationship with technology while keeping your digital life secure.
             </p>
             
             <ul className="space-y-3 mb-8">
               {features.map((feature, index) => (
                 <li key={index} className="flex items-start">
-                  <span className="mr-3 bg-cyberblue/10 p-1 rounded-full">
+                  <span className="mr-3 bg-cyberblue/10 p-1 rounded-none">
                     <Check className="h-4 w-4 text-cyberblue" />
                   </span>
                   <span>{feature}</span>
@@ -40,8 +40,8 @@ const ProductShowcase = () => {
           </div>
           
           <div className="relative">
-            <div className="bg-gradient-to-br from-cyberblue-light to-cybergreen rounded-xl p-1">
-              <div className="bg-white rounded-lg overflow-hidden">
+            <div className="bg-gradient-to-br from-cyberblue-light to-cybergreen rounded-none p-1">
+              <div className="bg-[#131313] rounded-none overflow-hidden border border-white/10">
                 <img 
                   src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&q=80&w=1000" 
                   alt="Digital Wellness Dashboard"
@@ -49,7 +49,7 @@ const ProductShowcase = () => {
                 />
                 <div className="p-6">
                   <h3 className="font-bold text-xl mb-2">ReelFace Dashboard</h3>
-                  <p className="text-gray-600">Monitor and manage your digital wellness and security</p>
+                  <p className="text-white/60">Monitor and manage your digital wellness and security</p>
                 </div>
               </div>
             </div>

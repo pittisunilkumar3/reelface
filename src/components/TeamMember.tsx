@@ -38,8 +38,8 @@ const TeamMember = ({
       hoverEffect={true}
       className="h-full"
     >
-      <div className="flex flex-col h-full bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 group transition-all duration-300 hover:shadow-md">
-        <div className="relative w-full aspect-[3/4] overflow-hidden bg-gray-100">
+      <div className="flex flex-col h-full bg-[#131313] rounded-none overflow-hidden shadow-none border border-white/10 group transition-all duration-300 hover:shadow-none">
+        <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#131313]">
           <LazyImage
             src={getOptimizedImageUrl(image, 500, 90)}
             alt={name}
@@ -47,7 +47,7 @@ const TeamMember = ({
             fallbackSrc={fallbackImages.team}
           />
           {location && (
-            <div className="absolute bottom-3 left-3 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium flex items-center shadow-sm">
+            <div className="absolute bottom-3 left-3 bg-[#131313]/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium flex items-center shadow-none border border-white/10">
               <MapPin className="h-3 w-3 mr-1 text-cyberpink" />
               {location}
             </div>
@@ -56,16 +56,16 @@ const TeamMember = ({
         <div className="p-6 flex flex-col flex-grow">
           <h3 className="text-xl font-bold mb-1">{name}</h3>
           <p className="text-cyberpink mb-3 font-medium">{title}</p>
-          <p className="text-gray-600 text-sm mb-4 flex-grow">{bio}</p>
+          <p className="text-white/60 text-sm mb-4 flex-grow">{bio}</p>
 
           {expertise && expertise.length > 0 && (
             <div className="mb-4">
-              <h4 className="text-xs uppercase text-gray-500 mb-2 font-semibold">Expertise</h4>
+              <h4 className="text-xs uppercase text-[#a5a5a5] mb-2 font-semibold">Expertise</h4>
               <div className="flex flex-wrap gap-2">
                 {expertise.map((skill, index) => (
                   <span
                     key={index}
-                    className="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-md"
+                    className="bg-[#131313] text-white/80 text-xs px-2 py-1 rounded-none border border-white/10"
                   >
                     {skill}
                   </span>
@@ -74,7 +74,7 @@ const TeamMember = ({
             </div>
           )}
 
-          <div className="flex justify-center space-x-3 pt-3 border-t border-gray-100">
+          <div className="flex justify-center space-x-3 pt-3 border-t border-white/10">
             {linkedin && (
               <FloatingElement
                 animationType="scale"
@@ -84,7 +84,7 @@ const TeamMember = ({
                   href={linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gray-100 p-2 rounded-full hover:bg-cyberpink hover:text-white transition-colors"
+                  className="bg-[#131313] p-2 rounded-none hover:bg-cyberpink hover:text-white transition-colors border border-white/10"
                   aria-label={`${name}'s LinkedIn`}
                 >
                   <Linkedin className="h-4 w-4" />
@@ -101,7 +101,7 @@ const TeamMember = ({
                   href={twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gray-100 p-2 rounded-full hover:bg-cyberpink hover:text-white transition-colors"
+                  className="bg-[#131313] p-2 rounded-none hover:bg-cyberpink hover:text-white transition-colors border border-white/10"
                   aria-label={`${name}'s Twitter`}
                 >
                   <Twitter className="h-4 w-4" />
@@ -116,7 +116,7 @@ const TeamMember = ({
               >
                 <a
                   href={`mailto:${email}`}
-                  className="bg-gray-100 p-2 rounded-full hover:bg-cyberpink hover:text-white transition-colors"
+                  className="bg-[#131313] p-2 rounded-none hover:bg-cyberpink hover:text-white transition-colors border border-white/10"
                   aria-label={`Email ${name}`}
                 >
                   <Mail className="h-4 w-4" />

@@ -41,11 +41,11 @@ const Services = () => {
 
 
   return (
-    <section className="section bg-gray-50">
+    <section className="section bg-[#0d0d0d]">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="heading-lg mb-4">Reelface Services</h2>
-          <p className="text-gray-600 text-lg">
+          <p className="text-white/60 text-lg">
             At Reelface, we help brands grow online using the power of real faces, real stories, and real reach. Whether you want to boost footfall, increase visibility, or build a strong brand identity — we've got you covered.
           </p>
         </div>

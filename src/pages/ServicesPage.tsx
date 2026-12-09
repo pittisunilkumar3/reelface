@@ -152,7 +152,7 @@ const ServicesPage = () => {
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
           <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-reelwhite/10 blur-3xl animate-pulse-slow"></div>
           <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-reelred/20 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-white/10 blur-2xl animate-pulse-slow animation-delay-2000"></div>
+          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-[#131313]/10 blur-2xl animate-pulse-slow animation-delay-2000 border border-white/10"></div>
         </div>
 
         {/* Hexagon Network Animation */}
@@ -162,8 +162,8 @@ const ServicesPage = () => {
 
         <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow">
-              <span className="mr-2 bg-white text-reelred p-1 rounded-full">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#131313]/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow border border-white/10">
+              <span className="mr-2 bg-[#f7f7f5] text-[#090909] p-1 rounded-none">
                 <Film className="h-3 w-3" />
               </span>
               Join the Movement
@@ -186,14 +186,14 @@ const ServicesPage = () => {
                 href="https://forms.gle/zwwrgsCvt92jUtz19"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button-primary bg-white text-reelred hover:bg-gray-100 transform transition-all duration-300 hover:scale-105 hover:shadow-lg group"
+                className="button-primary bg-[#f7f7f5] text-[#090909] hover:bg-[#e6e6e4] transform transition-all duration-300 hover:scale-105 hover:shadow-none group"
               >
                 Become a Face Partner Now
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
                 href="#how-it-works"
-                className="bg-white/10 hover:bg-white/20 transition-all text-white font-semibold py-3 px-6 rounded-md inline-flex items-center hover:shadow-lg"
+                className="bg-[#131313]/10 hover:bg-[#131313]/20 transition-all text-white font-semibold py-3 px-6 rounded-none inline-flex items-center hover:shadow-none border border-white/10"
               >
                 Learn More
                 <ChevronDown className="ml-2 h-5 w-5 animate-bounce" />
@@ -210,13 +210,13 @@ const ServicesPage = () => {
       </section>
 
       {/* About the Program */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#131313] border border-white/10">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#f7f7f5] mb-6">
               💡 About the Program
             </h2>
-            <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
+            <div className="space-y-6 text-lg text-white/80 leading-relaxed">
               <p className="text-xl font-semibold text-reelred">
                 Reelface is where real creators meet real brands.
               </p>
@@ -234,10 +234,10 @@ const ServicesPage = () => {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-100">
+      <section id="how-it-works" className="py-20 bg-gradient-to-br from-[#0d0d0d] via-[#131313] to-[#131313]">
         <div className="container-custom">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#f7f7f5] mb-4">
               ⚙ How It Works
             </h2>
           </div>
@@ -246,7 +246,7 @@ const ServicesPage = () => {
             {howItWorks.map((item, index) => (
               <div
                 key={index}
-                className="bg-white rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                className="bg-[#131313] rounded-none shadow-none p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-none border border-white/10"
               >
                 <div className="bg-gradient-to-r from-reelred to-reelblack text-white w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
                   {item.icon}
@@ -254,10 +254,10 @@ const ServicesPage = () => {
                 <div className="bg-reelred text-white w-10 h-10 rounded-full flex items-center justify-center mb-3 mx-auto font-bold text-lg">
                   {item.step}
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3 text-center">
+                <h3 className="text-lg font-bold text-[#f7f7f5] mb-3 text-center">
                   {item.title}
                 </h3>
-                <p className="text-gray-600 text-center">
+                <p className="text-white/60 text-center">
                   {item.description}
                 </p>
               </div>
@@ -267,10 +267,10 @@ const ServicesPage = () => {
       </section>
 
       {/* What You Get */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#131313] border border-white/10">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#f7f7f5] mb-12 text-center">
               🌟 What You Get
             </h2>
             
@@ -278,12 +278,12 @@ const ServicesPage = () => {
               {benefits.map((benefit, index) => (
                 <div
                   key={index}
-                  className="flex items-start p-6 bg-gradient-to-r from-gray-50 to-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+                  className="flex items-start p-6 bg-gradient-to-r from-[#0d0d0d] to-[#131313] rounded-none shadow-none hover:shadow-none transition-all duration-300 transform hover:-translate-y-1"
                 >
-                  <div className="bg-gradient-to-r from-reelred to-reelblack text-white p-3 rounded-full mr-4 shrink-0">
+                  <div className="bg-gradient-to-r from-reelred to-reelblack text-white p-3 rounded-none mr-4 shrink-0">
                     {benefit.icon}
                   </div>
-                  <p className="text-gray-800 font-medium text-lg pt-2">
+                  <p className="text-white/90 font-medium text-lg pt-2">
                     {benefit.title}
                   </p>
                 </div>
@@ -294,10 +294,10 @@ const ServicesPage = () => {
       </section>
 
       {/* Why Brands Choose */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-100">
+      <section className="py-20 bg-gradient-to-br from-[#0d0d0d] via-[#131313] to-[#131313]">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#f7f7f5] mb-12 text-center">
               🏆 Why Brands Choose Reelface
             </h2>
             
@@ -305,12 +305,12 @@ const ServicesPage = () => {
               {whyBrandsChoose.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-start p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                  className="flex items-start p-6 bg-[#131313] rounded-none shadow-none hover:shadow-none transition-all duration-300 border border-white/10"
                 >
-                  <div className="bg-gradient-to-r from-reelred to-reelblack text-white p-3 rounded-full mr-4 shrink-0">
+                  <div className="bg-gradient-to-r from-reelred to-reelblack text-white p-3 rounded-none mr-4 shrink-0">
                     {item.icon}
                   </div>
-                  <p className="text-gray-800 font-medium text-lg pt-2">
+                  <p className="text-white/90 font-medium text-lg pt-2">
                     {item.title}
                   </p>
                 </div>
@@ -324,8 +324,8 @@ const ServicesPage = () => {
       <section className="section bg-gradient-to-r from-reelred to-reelblack text-white relative overflow-hidden">
         {/* Animated background */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-          <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-white/10 blur-3xl animate-pulse-slow"></div>
-          <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-white/10 blur-3xl animate-pulse-slow animation-delay-1000"></div>
+          <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-[#131313]/10 blur-3xl animate-pulse-slow border border-white/10"></div>
+          <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-[#131313]/10 blur-3xl animate-pulse-slow animation-delay-1000 border border-white/10"></div>
         </div>
 
         <div className="container-custom relative z-10">
@@ -346,7 +346,7 @@ const ServicesPage = () => {
               href="https://forms.gle/zwwrgsCvt92jUtz19"
               target="_blank"
               rel="noopener noreferrer"
-              className="button-primary bg-white hover:bg-gray-100 text-reelred text-lg px-8 py-4 transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
+              className="button-primary bg-[#f7f7f5] hover:bg-[#e6e6e4] text-[#090909] text-lg px-8 py-4 transform transition-all duration-300 hover:scale-105 hover:shadow-none"
             >
               👉 Become a Face Partner Now
               <ArrowRight className="ml-2 h-5 w-5" />

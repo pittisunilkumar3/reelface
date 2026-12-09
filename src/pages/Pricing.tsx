@@ -112,7 +112,7 @@ const Pricing = () => {
 
       cta: "Contact us",
       popular: false,
-      color: "from-yellow-500/70 to-yellow-300/20"
+      color: "from-reelred-500/70 to-reelred-300/20"
     },
     // {
     //   name: "Face Story",
@@ -179,7 +179,7 @@ const Pricing = () => {
 
       cta: "Contact us",
       popular: false,
-      color: "from-blue-500/70 to-blue-300/20"
+      color: "from-reelred-500/70 to-reelred-300/20"
     }
   ];
 
@@ -196,7 +196,7 @@ const Pricing = () => {
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
           <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-reelwhite/20 blur-3xl animate-pulse-slow"></div>
           <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-reelred-400/30 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-white/10 blur-2xl animate-pulse-slow animation-delay-2000"></div>
+          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-[#131313]/10 blur-2xl animate-pulse-slow animation-delay-2000 border border-white/10"></div>
         </div>
 
         {/* Hexagon Network Animation */}
@@ -207,8 +207,8 @@ const Pricing = () => {
         <div className="container-custom relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="lg:col-span-2 text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow">
-                <span className="mr-2 bg-white text-reelred p-1 rounded-full">
+              <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#131313]/10 backdrop-blur-sm text-sm font-medium mb-6 animate-pulse-slow border border-white/10">
+                <span className="mr-2 bg-[#f7f7f5] text-[#090909] p-1 rounded-none">
                   <Star className="h-3 w-3" />
                 </span>
                 Professional Reel Content Packages
@@ -217,7 +217,7 @@ const Pricing = () => {
               <h1 className="heading-xl mb-6 relative">
                 <span className="relative inline-block">
                   <span className="relative z-10">Simple, Transparent Pricing</span>
-                  <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-full -z-10 transform -rotate-1"></span>
+                  <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-none -z-10 transform -rotate-1"></span>
                 </span>
               </h1>
 
@@ -229,7 +229,7 @@ const Pricing = () => {
               <div className="flex justify-center">
                 <Link
                   to="#pricing-plans"
-                  className="bg-white text-reelred hover:bg-gray-100 font-semibold py-3 px-6 rounded-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg group inline-flex items-center"
+                  className="bg-[#f7f7f5] text-[#090909] hover:bg-[#e6e6e4] font-semibold py-3 px-6 rounded-none transform transition-all duration-300 hover:scale-105 hover:shadow-none group inline-flex items-center"
                 >
                   View Pricing Plans
                   <ChevronDown className="ml-2 h-5 w-5 animate-bounce" />
@@ -249,9 +249,9 @@ const Pricing = () => {
               <FloatingElement
                 key={index}
                 delay={index * 0.2}
-                className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
+                className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-4 text-center border border-white/10"
               >
-                <div className="bg-white/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                <div className="bg-[#131313]/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 border border-white/10">
                   {item.icon}
                 </div>
                 <h3 className="text-xl font-bold">{item.title}</h3>
@@ -269,28 +269,28 @@ const Pricing = () => {
       </section>
 
       {/* Main Pricing Plans - Redesigned */}
-      <section id="pricing-plans" className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
+      <section id="pricing-plans" className="py-20 bg-gradient-to-br from-[#0d0d0d] via-[#131313] to-[#131313] relative overflow-hidden">
         {/* Background decorative elements */}
         <div className="absolute top-0 left-0 w-full h-full opacity-30 pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-r from-reelred/20 to-reelblack/20 blur-3xl animate-pulse-slow"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-blue-400/20 to-purple-400/20 blur-3xl animate-pulse-slow animation-delay-1000"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-reelred-400/20 to-reelred-400/20 blur-3xl animate-pulse-slow animation-delay-1000"></div>
         </div>
 
         <div className="container-custom relative z-10">
           <div className="text-center mb-16">
             <FloatingElement delay={0.1}>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-reelred/10 to-reelblack/10 text-reelred text-sm font-medium mb-6">
+              <div className="inline-flex items-center px-4 py-2 rounded-none bg-gradient-to-r from-reelred/10 to-reelblack/10 text-reelred text-sm font-medium mb-6">
                 <Star className="h-4 w-4 mr-2" />
                 Premium Packages
               </div>
             </FloatingElement>
             <FloatingElement delay={0.2}>
-              <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-reelred to-reelblack bg-clip-text text-transparent mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-reelred-400 to-reelred-600 bg-clip-text text-transparent mb-6">
                 Choose Your ReelFace Experience
               </h2>
             </FloatingElement>
             <FloatingElement delay={0.3}>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl text-white/60 max-w-3xl mx-auto leading-relaxed">
                 Transform your brand with our exclusive reel packages. From starter solutions to comprehensive brand transformations.
               </p>
             </FloatingElement>
@@ -301,16 +301,16 @@ const Pricing = () => {
             {pricingPlans.map((plan, index) => (
               <FloatingElement key={index} delay={0.4 + index * 0.1}>
                 <div
-                  className={`group relative bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 h-full flex flex-col w-full max-w-sm ${
+                  className={`group relative bg-[#131313]/90 backdrop-blur-sm rounded-none shadow-none overflow-hidden transition-all duration-500 hover:shadow-none hover:-translate-y-2 h-full flex flex-col w-full max-w-sm  border border-white/10${
                     plan.popular ? 'ring-2 ring-reelred scale-105 lg:scale-110' : ''
                   } border border-white/20 mx-auto`}
                 >
                   {/* Animated background gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-gray-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#131313]/50 to-[#0d0d0d]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                   {/* {plan.popular && (
                     <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 z-20">
-                      <div className="bg-gradient-to-r from-reelred to-reelblack text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg animate-pulse">
+                      <div className="bg-gradient-to-r from-reelred to-reelblack text-white text-xs font-bold px-4 py-2 rounded-none shadow-none animate-pulse">
                         ⭐ MOST POPULAR
                       </div>
                     </div>
@@ -319,8 +319,8 @@ const Pricing = () => {
                   {/* Header with gradient */}
                   <div className={`relative bg-gradient-to-br ${plan.color} p-6 text-white overflow-hidden`}>
                     {/* Decorative elements */}
-                    <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-white/10 -translate-y-16 translate-x-16"></div>
-                    <div className="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-white/5 translate-y-12 -translate-x-12"></div>
+                    <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-[#131313]/10 -translate-y-16 translate-x-16 border border-white/10"></div>
+                    <div className="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-[#131313]/5 translate-y-12 -translate-x-12 border border-white/10"></div>
 
                     <div className="relative z-10">
                       <h3 className="text-xl font-bold mb-3 group-hover:scale-105 transition-transform duration-300">{plan.name}</h3>
@@ -344,7 +344,7 @@ const Pricing = () => {
                         )}
                       </div>
                       {plan.isOneTime && (
-                        <p className="text-sm opacity-80 bg-white/20 rounded-full px-3 py-1 inline-block">
+                        <p className="text-sm opacity-80 bg-[#131313]/20 rounded-none px-3 py-1 inline-block border border-white/10">
                           {plan.name === "Face Story" ? "1 credit equal to one short story" : "My face ad for your brand"}
                         </p>
                       )}
@@ -354,14 +354,14 @@ const Pricing = () => {
                   {/* Content */}
                   <div className="relative p-6 flex-grow flex flex-col">
                     <div className="mb-6 flex-grow">
-                      <h4 className="font-bold text-gray-900 mb-4 text-base">What's included:</h4>
+                      <h4 className="font-bold text-[#f7f7f5] mb-4 text-base">What's included:</h4>
                       <ul className="space-y-3">
                         {plan.features.map((feature, idx) => (
                           <li key={idx} className="flex items-start group/item">
-                            <div className="bg-gradient-to-r from-reelred to-reelblack p-1 rounded-full mr-3 shrink-0 mt-0.5 group-hover/item:scale-110 transition-transform duration-300">
+                            <div className="bg-gradient-to-r from-reelred to-reelblack p-1 rounded-none mr-3 shrink-0 mt-0.5 group-hover/item:scale-110 transition-transform duration-300">
                               <Check className="h-3 w-3 text-white" />
                             </div>
-                            <span className="text-gray-700 text-sm leading-relaxed group-hover/item:text-gray-900 transition-colors duration-300">{feature}</span>
+                            <span className="text-white/80 text-sm leading-relaxed group-hover/item:text-[#f7f7f5] transition-colors duration-300">{feature}</span>
                           </li>
                         ))}
                       </ul>
@@ -370,10 +370,10 @@ const Pricing = () => {
                     {/* CTA Button */}
                     <Link
                       to="/contact#contact-form"
-                      className={`w-full group/btn relative overflow-hidden rounded-xl py-3 px-6 font-semibold text-center transition-all duration-300 transform hover:scale-105 ${
+                      className={`w-full group/btn relative overflow-hidden rounded-none py-3 px-6 font-semibold text-center transition-all duration-300 transform hover:scale-105 ${
                         plan.popular
-                          ? 'bg-gradient-to-r from-reelred to-reelblack text-white shadow-lg hover:shadow-xl'
-                          : 'bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800 hover:from-reelred hover:to-reelblack hover:text-white'
+                          ? 'bg-gradient-to-r from-reelred to-reelblack text-white shadow-none hover:shadow-none'
+                          : 'bg-gradient-to-r from-[#131313] to-[#1a1a1a] text-white/90 hover:from-reelred hover:to-reelblack hover:text-white'
                       } flex items-center justify-center mt-auto`}
                     >
                       <span className="relative z-10 flex items-center">
@@ -386,7 +386,7 @@ const Pricing = () => {
                   </div>
 
                   {/* Hover glow effect */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-reelred/5 to-reelblack/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                  <div className="absolute inset-0 rounded-none bg-gradient-to-r from-reelred/5 to-reelblack/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                 </div>
               </FloatingElement>
             ))}
@@ -396,20 +396,20 @@ const Pricing = () => {
           <div className="mt-16 text-center">
             <FloatingElement delay={0.8}>
               <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Shield className="h-4 w-4 mr-2 text-green-500" />
+                <div className="flex items-center text-sm text-white/60">
+                  <Shield className="h-4 w-4 mr-2 text-white/70" />
                   Secure Payment
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Award className="h-4 w-4 mr-2 text-blue-500" />
+                <div className="flex items-center text-sm text-white/60">
+                  <Award className="h-4 w-4 mr-2 text-reelred-500" />
                   Quality Guaranteed
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Users className="h-4 w-4 mr-2 text-purple-500" />
+                <div className="flex items-center text-sm text-white/60">
+                  <Users className="h-4 w-4 mr-2 text-reelred-500" />
                   50+ Happy Clients
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Zap className="h-4 w-4 mr-2 text-yellow-500" />
+                <div className="flex items-center text-sm text-white/60">
+                  <Zap className="h-4 w-4 mr-2 text-reelred-500" />
                   Fast Delivery
                 </div>
               </div>
@@ -427,11 +427,11 @@ const Pricing = () => {
               Contact us today to discuss your video production needs or start your free trial.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/contact" className="button-primary bg-white hover:bg-gray-100 text-reelred">
+              <Link to="/contact" className="button-primary bg-[#f7f7f5] hover:bg-[#e6e6e4] text-[#090909]">
                 Contact Sales
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
-              <Link to="/contact" className="button-secondary border-white text-white hover:bg-white/10">
+              <Link to="/contact" className="button-secondary border-white text-white hover:bg-[#131313]/10">
                 Start Free Trial
               </Link>
             </div>

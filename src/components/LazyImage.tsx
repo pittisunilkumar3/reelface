@@ -15,7 +15,7 @@ const LazyImage = ({
   src,
   alt,
   className = '',
-  placeholderColor = '#f3f4f6',
+  placeholderColor = '#131313',
   aspectRatio = 'aspect-[16/9]',
   objectFit = 'object-cover',
   fallbackSrc = '/placeholder-image.svg',
@@ -97,7 +97,7 @@ const LazyImage = ({
 
           {/* Show error state if both original and fallback images fail */}
           {hasError && (!fallbackSrc || fallbackSrc === src) && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-100 text-gray-400">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#131313] text-white/40">
               <ImageOff className="h-8 w-8 mb-2" />
               <span className="text-xs">Image not available</span>
             </div>

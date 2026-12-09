@@ -78,114 +78,116 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// ReelFace brand colors - based on logo design
-				reelred: {
-					50: '#FFF5F5',
-					100: '#FED7D7',
-					200: '#FEB2B2',
-					300: '#FC8181',
-					400: '#F56565',
-					500: '#E53E3E', // Primary red from logo
-					600: '#C53030',
-					700: '#9B2C2C',
-					800: '#822727',
-					900: '#63171B',
-					DEFAULT: '#E53E3E',
-					light: '#F56565',
-					dark: '#C53030',
-				},
-				reelblack: {
-					50: '#F7FAFC',
-					100: '#EDF2F7',
-					200: '#E2E8F0',
-					300: '#CBD5E0',
-					400: '#A0AEC0',
-					500: '#718096',
-					600: '#4A5568',
-					700: '#2D3748',
-					800: '#1A202C', // Primary black from logo
-					900: '#171923',
-					DEFAULT: '#1A202C',
-					light: '#2D3748',
-					dark: '#000000',
-				},
-				reelwhite: {
-					50: '#FFFFFF',
-					100: '#FFFFFE',
-					200: '#FEFEFE',
-					300: '#FDFDFD',
-					400: '#FCFCFC',
-					500: '#FAFAFA',
-					600: '#F7F7F7',
-					700: '#F5F5F5',
-					800: '#F2F2F2',
-					900: '#F0F0F0',
-					DEFAULT: '#FFFFFF', // Pure white from logo
-					light: '#FFFFFF',
-					dark: '#F7F7F7',
-				},
-				reelgradient: {
-					start: '#E53E3E', // Red
-					middle: '#1A202C', // Black
-					end: '#FFFFFF', // White
-				},
-				reeldark: {
-					50: '#F8F9FA',
-					100: '#E9ECEF',
-					200: '#DEE2E6',
-					300: '#CED4DA',
-					400: '#6C757D',
-					500: '#495057',
-					600: '#343A40',
-					700: '#1A202C', // Primary dark matching logo
-					800: '#171923',
-					900: '#0F1419',
-					DEFAULT: '#1A202C',
-					light: '#2D3748',
-				},
-				reelgray: {
-					50: '#FAFBFC',
-					100: '#F8F9FA',
-					200: '#E9ECEF',
-					300: '#DEE2E6',
-					400: '#CED4DA',
-					500: '#ADB5BD',
-					600: '#6C757D',
-					700: '#495057',
-					800: '#343A40',
-					900: '#212529',
-					DEFAULT: '#ECF0F1',
-				},
-				// AI Platform specific colors
-				aiblue: {
-					light: '#4299E1',
-					DEFAULT: '#3182CE',
-					dark: '#2B6CB0'
-				},
-				aipurple: {
-					light: '#9F7AEA',
-					DEFAULT: '#805AD5',
-					dark: '#6B46C1'
-				},
-				aigreen: {
-					light: '#68D391',
-					DEFAULT: '#48BB78',
-					dark: '#38A169'
-				},
-				aiorange: {
-					light: '#FBD38D',
-					DEFAULT: '#ED8936',
-					dark: '#DD6B20'
-				},
-				aicyan: {
-					light: '#76E4F7',
-					DEFAULT: '#0BC5EA',
-					dark: '#0987A0'
-				}
+			// ReelFace brand colors — "Book me for your brand" theme (black / red / off-white)
+			reelred: {
+				50: '#FDF2F3',
+				100: '#FBE3E5',
+				200: '#F6C6CA',
+				300: '#EF9AA1',
+				400: '#E6606C',
+				500: '#E32636', // theme red
+				600: '#BD1726',
+				700: '#9C1220',
+				800: '#7A0E19',
+				900: '#5C0B13',
+				DEFAULT: '#E32636',
+				light: '#E6606C',
+				dark: '#BD1726',
 			},
-			fontFamily: {
-				sans: ['Inter', 'sans-serif'],
+			reelblack: {
+				50: '#2A2A2A',
+				100: '#242424',
+				200: '#1E1E1E',
+				300: '#191919',
+				400: '#161616',
+				500: '#131313',
+				600: '#101010',
+				700: '#0D0D0D',
+				800: '#090909', // theme black
+				900: '#050505',
+				DEFAULT: '#090909',
+				light: '#131313',
+				dark: '#000000',
 			},
+			reelwhite: {
+				50: '#FFFFFF',
+				100: '#FBFBFA',
+				200: '#F7F7F5', // theme off-white
+				300: '#F0F0EE',
+				400: '#E6E6E4',
+				500: '#DCDCD9',
+				600: '#C9C9C6',
+				700: '#B3B3B0',
+				800: '#9C9C99',
+				900: '#858582',
+				DEFAULT: '#F7F7F5',
+				light: '#FFFFFF',
+				dark: '#E6E6E4',
+			},
+			reelgradient: {
+				start: '#E32636',
+				middle: '#090909',
+				end: '#F7F7F5',
+			},
+			reeldark: {
+				50: '#2A2A2A',
+				100: '#242424',
+				200: '#1E1E1E',
+				300: '#191919',
+				400: '#161616',
+				500: '#131313',
+				600: '#101010',
+				700: '#0D0D0D',
+				800: '#090909',
+				900: '#050505',
+				DEFAULT: '#090909',
+			},
+			reelgray: {
+				50: '#A5A5A5', // theme muted
+				100: '#9A9A9A',
+				200: '#8F8F8F',
+				300: '#848484',
+				400: '#797979',
+				500: '#6E6E6E',
+				600: '#636363',
+				700: '#585858',
+				800: '#4D4D4D',
+				900: '#424242',
+				DEFAULT: '#A5A5A5',
+			},
+			// Legacy accent names, pointed at the theme palette
+			cyberpink: '#E32636',
+			cyberpurple: '#E6606C',
+			cyberblue: '#4D4D4D',
+			aiblue: {
+				light: '#C9C9C6',
+				DEFAULT: '#A5A5A5',
+				dark: '#8F8F8F',
+			},
+			aipurple: {
+				light: '#E6606C',
+				DEFAULT: '#BD1726',
+				dark: '#9C1220',
+			},
+			aigreen: {
+				light: '#C9C9C6',
+				DEFAULT: '#A5A5A5',
+				dark: '#8F8F8F',
+			},
+			aiorange: {
+				light: '#E6606C',
+				DEFAULT: '#E32636',
+				dark: '#BD1726',
+			},
+			aicyan: {
+				light: '#C9C9C6',
+				DEFAULT: '#A5A5A5',
+				dark: '#8F8F8F',
+			}
+			},
+		fontFamily: {
+			sans: ['Arial', 'Helvetica', 'sans-serif'],
+		},
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',

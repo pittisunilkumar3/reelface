@@ -240,14 +240,14 @@ const Index = () => {
       <Hero />
 
       {/* Stats Section */}
-      <section className="py-16 bg-white relative overflow-hidden">
+      <section className="py-16 bg-[#131313] relative overflow-hidden border border-white/10">
         <div className="container-custom">
           <div className="text-center mb-10">
             <FloatingElement animationType="slide-up" delay={0.1}>
               <h2 className="heading-lg mb-4">Our Impact in Numbers</h2>
             </FloatingElement>
             <FloatingElement animationType="slide-up" delay={0.2}>
-              <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+              <p className="text-white/60 text-lg max-w-3xl mx-auto">
                 Where Memorable Presence Meets Measurable Growth.
               </p>
             </FloatingElement>
@@ -266,14 +266,14 @@ const Index = () => {
                 delay={0.3 + index * 0.1}
                 hoverEffect={true}
               >
-                <div className="bg-gradient-to-br from-white to-gray-50 p-6 rounded-xl shadow-sm border border-gray-100 transform transition-all duration-300 hover:shadow-md">
-                  <div className="inline-flex items-center justify-center bg-gradient-to-r from-reelred/10 to-reelblack/10 p-3 rounded-full mb-4 text-reelred">
+                <div className="bg-gradient-to-br from-[#131313] to-[#0d0d0d] p-6 rounded-none shadow-none border border-white/10 transform transition-all duration-300 hover:shadow-none">
+                  <div className="inline-flex items-center justify-center bg-gradient-to-r from-reelred/10 to-reelblack/10 p-3 rounded-none mb-4 text-reelred">
                     {stat.icon}
                   </div>
-                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-reelred to-reelblack bg-clip-text text-transparent mb-2">
+                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-reelred-400 to-reelred-600 bg-clip-text text-transparent mb-2">
                     <CountUp end={stat.value} suffix={stat.suffix} />
                   </div>
-                  <p className="text-gray-600 font-medium">{stat.label}</p>
+                  <p className="text-white/60 font-medium">{stat.label}</p>
                 </div>
               </FloatingElement>
             ))}
@@ -297,11 +297,11 @@ const Index = () => {
 
 
       {/* FAQ Section */}
-      <section className="section bg-gray-50 relative overflow-hidden">
+      <section className="section bg-[#0d0d0d] relative overflow-hidden">
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <FloatingElement animationType="slide-up" delay={0.1}>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberpink/10 text-cyberpink text-sm font-medium mb-4">
+              <div className="inline-flex items-center px-4 py-2 rounded-none bg-cyberpink/10 text-cyberpink text-sm font-medium mb-4">
                 <HelpCircle className="h-4 w-4 mr-2" />
                 Common Questions
               </div>
@@ -310,7 +310,7 @@ const Index = () => {
               <h2 className="heading-lg mb-4">Frequently Asked Questions</h2>
             </FloatingElement>
             <FloatingElement animationType="slide-up" delay={0.3}>
-              <p className="text-gray-600 text-lg">
+              <p className="text-white/60 text-lg">
                 Find answers to common questions about our AI development services and process
               </p>
             </FloatingElement>
@@ -323,18 +323,18 @@ const Index = () => {
                 animationType="slide-up"
                 delay={0.4 + index * 0.1}
               >
-                <div className="mb-6 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div className="mb-6 bg-[#131313] rounded-none shadow-none border border-white/10 overflow-hidden">
                   <details className="group">
                     <summary className="flex items-center justify-between p-6 cursor-pointer">
-                      <h3 className="text-xl font-bold text-gray-800">{faq.question}</h3>
+                      <h3 className="text-xl font-bold text-white/90">{faq.question}</h3>
                       <div className="ml-4">
-                        <div className="bg-gradient-to-r from-cyberpink to-cyberpurple text-white p-1 rounded-full transform transition-transform duration-300 group-open:rotate-45">
+                        <div className="bg-gradient-to-r from-cyberpink to-cyberpurple text-white p-1 rounded-none transform transition-transform duration-300 group-open:rotate-45">
                           <PlusCircle className="h-6 w-6" />
                         </div>
                       </div>
                     </summary>
-                    <div className="px-6 pb-6 text-gray-600">
-                      <div className="border-t border-gray-100 pt-4">
+                    <div className="px-6 pb-6 text-white/60">
+                      <div className="border-t border-white/10 pt-4">
                         <p>{faq.answer}</p>
                       </div>
                     </div>
@@ -366,11 +366,11 @@ const Index = () => {
 
 
       {/* Team Highlights Section */}
-      {/* <section className="section bg-white relative overflow-hidden">
+      {/* <section className="section bg-[#131313] relative overflow-hidden">
         <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <FloatingElement animationType="slide-up" delay={0.1}>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberpurple/10 text-cyberpurple text-sm font-medium mb-4">
+              <div className="inline-flex items-center px-4 py-2 rounded-none bg-cyberpurple/10 text-cyberpurple text-sm font-medium mb-4">
                 <Users className="h-4 w-4 mr-2" />
                 Meet Our Experts
               </div>
@@ -379,7 +379,7 @@ const Index = () => {
               <h2 className="heading-lg mb-4">Our AI Leadership Team</h2>
             </FloatingElement>
             <FloatingElement animationType="slide-up" delay={0.3}>
-              <p className="text-gray-600 text-lg">
+              <p className="text-white/60 text-lg">
                 Led by industry veterans with deep expertise in artificial intelligence and machine learning
               </p>
             </FloatingElement>
@@ -393,7 +393,7 @@ const Index = () => {
                 delay={0.4 + index * 0.1}
                 hoverEffect={true}
               >
-                <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 h-full">
+                <div className="bg-[#131313] rounded-none overflow-hidden shadow-none border border-white/10 h-full">
                   <div className="relative">
                     <img
                       src={member.image}
@@ -410,13 +410,13 @@ const Index = () => {
 
                   <div className="p-6">
                     <div className="mb-4">
-                      <h4 className="text-sm font-semibold text-gray-500 mb-2">EXPERTISE</h4>
-                      <p className="text-gray-700">{member.expertise}</p>
+                      <h4 className="text-sm font-semibold text-[#a5a5a5] mb-2">EXPERTISE</h4>
+                      <p className="text-white/80">{member.expertise}</p>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-500 mb-2">BACKGROUND</h4>
-                      <p className="text-gray-700">{member.background}</p>
+                      <h4 className="text-sm font-semibold text-[#a5a5a5] mb-2">BACKGROUND</h4>
+                      <p className="text-white/80">{member.background}</p>
                     </div>
                   </div>
                 </div>

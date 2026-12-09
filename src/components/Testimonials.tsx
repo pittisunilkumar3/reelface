@@ -62,7 +62,7 @@ const Testimonials = () => {
         </div>
 
         <div className="max-w-4xl mx-auto relative">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-lg">
+          <div className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-8 md:p-12 shadow-none border border-white/10">
             <Quote className="text-cyberorange/70 h-12 w-12 mb-6" />
 
             <blockquote className="mb-8">
@@ -70,8 +70,8 @@ const Testimonials = () => {
                 "{currentTestimonial.quote}"
               </p>
               <div className="flex items-center">
-                <div className="mr-4 bg-white/10 p-1 rounded-full">
-                  <div className="h-12 w-12 rounded-full overflow-hidden">
+                <div className="mr-4 bg-[#131313]/10 p-1 rounded-none border border-white/10">
+                  <div className="h-12 w-12 rounded-none overflow-hidden">
                     <img
                       src={getOptimizedImageUrl(currentTestimonial.image, 100, 90)}
                       alt={currentTestimonial.name}
@@ -94,7 +94,7 @@ const Testimonials = () => {
             <div className="flex justify-between items-center">
               <button
                 onClick={goToPrevious}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+                className="p-2 rounded-none bg-[#131313]/10 hover:bg-[#131313]/20 transition-colors border border-white/10"
                 aria-label="Previous testimonial"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -105,17 +105,17 @@ const Testimonials = () => {
                     key={index}
                     onClick={() => setCurrentIndex(index)}
                     aria-label={`Go to testimonial ${index + 1}`}
-                    className={`h-3 w-3 rounded-full transition-all ${
+                    className={`h-3 w-3 rounded-none transition-all ${
                       index === currentIndex
-                        ? 'bg-white scale-110'
-                        : 'bg-white/30 hover:bg-white/50'
+                        ? 'bg-[#131313] scale-110'
+                        : 'bg-[#131313]/30 hover:bg-[#131313]/50'
                     }`}
                   />
                 ))}
               </div>
               <button
                 onClick={goToNext}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+                className="p-2 rounded-none bg-[#131313]/10 hover:bg-[#131313]/20 transition-colors border border-white/10"
                 aria-label="Next testimonial"
               >
                 <ChevronRight className="h-5 w-5" />

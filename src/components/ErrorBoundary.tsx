@@ -33,18 +33,18 @@ class ErrorBoundary extends Component<Props, State> {
       }
       
       return (
-        <div className="min-h-[300px] flex items-center justify-center bg-red-50 rounded-lg p-6">
+        <div className="min-h-[300px] flex items-center justify-center bg-reelred-500/10 rounded-none p-6">
           <div className="text-center">
-            <div className="bg-red-100 p-3 rounded-full inline-flex mb-4">
-              <AlertTriangle className="h-8 w-8 text-red-600" />
+            <div className="bg-reelred-500/10 p-3 rounded-none inline-flex mb-4">
+              <AlertTriangle className="h-8 w-8 text-reelred-400" />
             </div>
             <h2 className="text-xl font-bold mb-2">Something went wrong</h2>
-            <p className="text-gray-600 mb-4">
+            <p className="text-white/60 mb-4">
               {this.state.error?.message || "An unexpected error occurred"}
             </p>
             <button
               onClick={() => this.setState({ hasError: false, error: null })}
-              className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+              className="bg-reelred-600 text-white px-4 py-2 rounded-none hover:bg-reelred-700 transition-colors"
             >
               Try again
             </button>

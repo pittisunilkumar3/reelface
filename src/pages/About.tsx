@@ -166,7 +166,7 @@ const About = () => {
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
           <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-reelwhite/10 blur-3xl animate-pulse-slow"></div>
           <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-reelred/20 blur-3xl animate-pulse-slow animation-delay-1000"></div>
-          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-white/10 blur-2xl animate-pulse-slow animation-delay-2000"></div>
+          <div className="absolute top-3/4 left-1/3 w-40 h-40 rounded-full bg-[#131313]/10 blur-2xl animate-pulse-slow animation-delay-2000 border border-white/10"></div>
         </div>
 
         {/* Hexagon Network Animation */}
@@ -186,8 +186,8 @@ const About = () => {
                 animationType="fade"
                 duration={1}
               >
-                <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-sm font-medium mb-6">
-                  <span className="mr-2 bg-white text-reelred p-1 rounded-full">
+                <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#131313]/10 backdrop-blur-sm text-sm font-medium mb-6 border border-white/10">
+                  <span className="mr-2 bg-[#f7f7f5] text-[#090909] p-1 rounded-none">
                     <Star className="h-3 w-3" />
                   </span>
                   Creating Since 2015
@@ -202,7 +202,7 @@ const About = () => {
                 <h1 className="heading-xl mb-6 relative">
                   <span className="relative inline-block">
                     <span className="relative z-10">About Us</span>
-                    <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-full -z-10 transform -rotate-1"></span>
+                    <span className="absolute -bottom-2 left-0 w-full h-3 bg-reelred/30 rounded-none -z-10 transform -rotate-1"></span>
                   </span>
                 </h1>
               </FloatingElement>
@@ -235,7 +235,7 @@ const About = () => {
                     hoverEffect={true}
                   >
                     <div
-                      className="inline-flex items-center bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-300"
+                      className="inline-flex items-center bg-[#131313]/10 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-300 border border-white/10"
                     >
                       <span className="mr-1.5 text-white">{badge.icon}</span>
                       {badge.text}
@@ -252,7 +252,7 @@ const About = () => {
                 >
                   <Link
                     to="#our-story"
-                    className="bg-white text-reelred hover:bg-gray-100 font-semibold py-3 px-6 rounded-md transition-all duration-300 group inline-flex items-center"
+                    className="bg-[#f7f7f5] text-[#090909] hover:bg-[#e6e6e4] font-semibold py-3 px-6 rounded-none transition-all duration-300 group inline-flex items-center"
                   >
                     Our Story
                     <ChevronDown className="ml-2 h-5 w-5 group-hover:translate-y-1 transition-transform" />
@@ -266,7 +266,7 @@ const About = () => {
                 >
                   <Link
                     to="/contact"
-                    className="bg-white/10 hover:bg-white/20 transition-all text-white font-semibold py-3 px-6 rounded-md inline-flex items-center"
+                    className="bg-[#131313]/10 hover:bg-[#131313]/20 transition-all text-white font-semibold py-3 px-6 rounded-none inline-flex items-center border border-white/10"
                   >
                     Contact Us
                     <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
@@ -291,7 +291,7 @@ const About = () => {
                     className={index > 2 ? "hidden lg:block" : ""}
                   >
                     <div
-                      className="bg-white/10 backdrop-blur-sm rounded-lg p-3 text-center transition-all duration-300 hover:bg-white/15 h-full"
+                      className="bg-[#131313]/10 backdrop-blur-sm rounded-none p-3 text-center transition-all duration-300 hover:bg-[#131313]/15 h-full border border-white/10"
                     >
                       <div className="flex justify-center mb-1 text-white/80">
                         {stat.icon}
@@ -318,14 +318,14 @@ const About = () => {
                   <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-cyberpurple/20 rounded-full blur-xl"></div>
 
                   {/* Main image */}
-                  <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-6 relative z-10 shadow-xl border border-white/10">
+                  <div className="bg-gradient-to-br from-[#131313]/10 to-[#131313]/5 backdrop-blur-sm rounded-none p-6 relative z-10 shadow-none border border-white/10">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-4">
                         <FloatingElement
                           animationType="slide-up"
                           delay={0.3}
                         >
-                          <div className="rounded-lg overflow-hidden bg-cyberpink/10 aspect-[4/3]">
+                          <div className="rounded-none overflow-hidden bg-cyberpink/10 aspect-[4/3]">
                             <LazyImage
                               src={getOptimizedImageUrl("https://images.unsplash.com/photo-1522202176988-66273c2fd55f", 600, 85)}
                               alt="Team collaboration"
@@ -339,7 +339,7 @@ const About = () => {
                           animationType="slide-up"
                           delay={0.5}
                         >
-                          <div className="rounded-lg overflow-hidden bg-cyberpurple/10 aspect-[4/3]">
+                          <div className="rounded-none overflow-hidden bg-cyberpurple/10 aspect-[4/3]">
                             <LazyImage
                               src={getOptimizedImageUrl("https://images.unsplash.com/photo-1552664730-d307ca884978", 600, 85)}
                               alt="Business meeting"
@@ -355,7 +355,7 @@ const About = () => {
                           animationType="slide-up"
                           delay={0.4}
                         >
-                          <div className="rounded-lg overflow-hidden bg-cyberpurple/10 aspect-square">
+                          <div className="rounded-none overflow-hidden bg-cyberpurple/10 aspect-square">
                             <LazyImage
                               src={getOptimizedImageUrl("https://images.unsplash.com/photo-1519389950473-47ba0277781c", 600, 85)}
                               alt="Team working"
@@ -369,7 +369,7 @@ const About = () => {
                           animationType="slide-up"
                           delay={0.6}
                         >
-                          <div className="rounded-lg overflow-hidden bg-cyberorange/10 aspect-[4/3]">
+                          <div className="rounded-none overflow-hidden bg-cyberorange/10 aspect-[4/3]">
                             <LazyImage
                               src={getOptimizedImageUrl("https://images.unsplash.com/photo-1600880292203-757bb62b4baf", 600, 85)}
                               alt="AI technology"
@@ -387,8 +387,8 @@ const About = () => {
                       delay={0.8}
                       className="absolute -bottom-6 -right-6 max-w-xs"
                     >
-                      <div className="bg-white rounded-xl shadow-lg p-4">
-                        <p className="text-sm text-gray-700 italic">
+                      <div className="bg-[#131313] rounded-none shadow-none p-4 border border-white/10">
+                        <p className="text-sm text-white/80 italic">
                           "Our mission is to bridge the gap between cutting-edge AI research and practical business applications, creating value for organizations worldwide."
                         </p>
                         <div className="flex items-center mt-2">
@@ -401,8 +401,8 @@ const About = () => {
                             />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-gray-900">David Chen</p>
-                            <p className="text-xs text-gray-500">CEO & Founder</p>
+                            <p className="text-xs font-bold text-[#f7f7f5]">David Chen</p>
+                            <p className="text-xs text-[#a5a5a5]">CEO & Founder</p>
                           </div>
                         </div>
                       </div>
@@ -412,7 +412,7 @@ const About = () => {
                   {/* Floating elements */}
                   <FloatingElement
                     delay={0.7}
-                    className="absolute -top-4 -left-4 bg-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-20"
+                    className="absolute -top-4 -left-4 bg-[#131313] w-12 h-12 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10"
                     animationType="bounce-vertical"
                     duration={4}
                   >
@@ -421,7 +421,7 @@ const About = () => {
 
                   <FloatingElement
                     delay={1.5}
-                    className="absolute -bottom-4 -left-8 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center z-20"
+                    className="absolute -bottom-4 -left-8 bg-[#131313] w-10 h-10 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10"
                     animationType="bounce-vertical"
                     duration={5}
                   >
@@ -430,7 +430,7 @@ const About = () => {
 
                   <FloatingElement
                     delay={1.0}
-                    className="absolute -bottom-6 -right-16 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center z-20"
+                    className="absolute -bottom-6 -right-16 bg-[#131313] w-10 h-10 rounded-full shadow-none flex items-center justify-center z-20 border border-white/10"
                     animationType="bounce-vertical"
                     duration={4.5}
                   >
@@ -464,7 +464,7 @@ const About = () => {
               animationType="fade"
               duration={1}
             >
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberpink/10 text-cyberpink text-sm font-medium mb-4">
+              <div className="inline-flex items-center px-4 py-2 rounded-none bg-cyberpink/10 text-cyberpink text-sm font-medium mb-4">
                 <Calendar className="h-4 w-4 mr-2" />
                 Our Journey Since 2015
               </div>
@@ -481,7 +481,7 @@ const About = () => {
               animationType="slide-up"
               delay={0.3}
             >
-              <p className="text-gray-600 text-lg">
+              <p className="text-white/60 text-lg">
                 From a small startup to an industry leader in AI solutions
               </p>
             </FloatingElement>
@@ -493,7 +493,7 @@ const About = () => {
                 animationType="slide-up"
                 delay={0.4}
               >
-                <p className="text-gray-700 mb-4">
+                <p className="text-white/80 mb-4">
                   Founded in 2015, ReelFace began with a simple vision: to bridge the gap between cutting-edge AI research and practical business applications. Our founders recognized that while AI technology was advancing rapidly, many businesses struggled to implement it effectively.
                 </p>
               </FloatingElement>
@@ -502,7 +502,7 @@ const About = () => {
                 animationType="slide-up"
                 delay={0.5}
               >
-                <p className="text-gray-700 mb-4">
+                <p className="text-white/80 mb-4">
                   We started by developing custom AI solutions for enterprise clients across industries, gaining valuable insights into the challenges and opportunities of AI implementation in real-world settings. Our early successes with Fortune 500 companies helped us refine our approach and build our reputation.
                 </p>
               </FloatingElement>
@@ -511,7 +511,7 @@ const About = () => {
                 animationType="slide-up"
                 delay={0.6}
               >
-                <p className="text-gray-700 mb-6">
+                <p className="text-white/80 mb-6">
                   This experience led to the creation of our proprietary AI platform in 2018, designed to make advanced AI capabilities accessible and valuable for businesses of all sizes. Today, we're proud to serve clients worldwide, helping them leverage the power of artificial intelligence to drive innovation and growth.
                 </p>
               </FloatingElement>
@@ -522,7 +522,7 @@ const About = () => {
                 delay={0.8}
               >
                 <div className="flex justify-between items-center mt-8 relative">
-                  <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-cyberpink to-cyberpurple transform -translate-y-1/2 rounded-full"></div>
+                  <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-cyberpink to-cyberpurple transform -translate-y-1/2 rounded-none"></div>
 
                   {[2015, 2017, 2019, 2021, 2023].map((year, index) => (
                     <FloatingElement
@@ -550,10 +550,10 @@ const About = () => {
                   <LazyImage
                     src={getOptimizedImageUrl("https://images.unsplash.com/photo-1519389950473-47ba0277781c", 1000, 85)}
                     alt="Team collaboration"
-                    className="rounded-xl shadow-lg"
+                    className="rounded-none shadow-none"
                     fallbackSrc={fallbackImages.team}
                   />
-                  <div className="absolute -z-10 -bottom-5 -right-5 w-full h-full bg-cyberpink/10 rounded-xl"></div>
+                  <div className="absolute -z-10 -bottom-5 -right-5 w-full h-full bg-cyberpink/10 rounded-none"></div>
 
                   {/* Milestone cards */}
                   <FloatingElement
@@ -561,12 +561,12 @@ const About = () => {
                     delay={0.7}
                     className="absolute -bottom-10 -left-10 max-w-[200px]"
                   >
-                    <div className="bg-white rounded-lg shadow-lg p-4">
+                    <div className="bg-[#131313] rounded-none shadow-none p-4 border border-white/10">
                       <div className="flex items-center mb-2">
                         <Rocket className="h-5 w-5 text-cyberpink mr-2" />
                         <h4 className="font-bold text-sm">2015</h4>
                       </div>
-                      <p className="text-xs text-gray-600">Company founded with 5 team members</p>
+                      <p className="text-xs text-white/60">Company founded with 5 team members</p>
                     </div>
                   </FloatingElement>
 
@@ -575,12 +575,12 @@ const About = () => {
                     delay={0.9}
                     className="absolute -top-8 -right-8 max-w-[200px]"
                   >
-                    <div className="bg-white rounded-lg shadow-lg p-4">
+                    <div className="bg-[#131313] rounded-none shadow-none p-4 border border-white/10">
                       <div className="flex items-center mb-2">
                         <Trophy className="h-5 w-5 text-cyberpurple mr-2" />
                         <h4 className="font-bold text-sm">2023</h4>
                       </div>
-                      <p className="text-xs text-gray-600">Recognized as industry leader with 50+ team members</p>
+                      <p className="text-xs text-white/60">Recognized as industry leader with 50+ team members</p>
                     </div>
                   </FloatingElement>
                 </div>
@@ -591,7 +591,7 @@ const About = () => {
       </section>
 
       {/* Mission & Values */}
-      <section className="section bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+      <section className="section bg-gradient-to-b from-[#131313] to-[#0d0d0d] relative overflow-hidden">
         {/* Background decorative elements */}
         <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
           <HexagonNetwork width={1200} height={600} nodeCount={20} />
@@ -603,7 +603,7 @@ const About = () => {
               animationType="fade"
               duration={1}
             >
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberpurple/10 text-cyberpurple text-sm font-medium mb-4">
+              <div className="inline-flex items-center px-4 py-2 rounded-none bg-cyberpurple/10 text-cyberpurple text-sm font-medium mb-4">
                 <Target className="h-4 w-4 mr-2" />
                 What Drives Us
               </div>
@@ -620,7 +620,7 @@ const About = () => {
               animationType="slide-up"
               delay={0.3}
             >
-              <p className="text-gray-600 text-lg">
+              <p className="text-white/60 text-lg">
                 We're guided by a clear mission and strong core values that shape everything we do, from product development to client relationships.
               </p>
             </FloatingElement>
@@ -631,19 +631,19 @@ const About = () => {
               animationType="slide-up"
               delay={0.4}
             >
-              <div className="bg-gradient-to-r from-cyberpink/5 to-cyberpurple/5 p-8 rounded-xl shadow-sm border border-gray-100 text-center max-w-3xl mx-auto relative overflow-hidden">
+              <div className="bg-gradient-to-r from-cyberpink/5 to-cyberpurple/5 p-8 rounded-none shadow-none border border-white/10 text-center max-w-3xl mx-auto relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-cyberpink/10 rounded-full blur-xl -translate-y-1/2 translate-x-1/2"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-cyberpurple/10 rounded-full blur-xl translate-y-1/2 -translate-x-1/2"></div>
 
                 <div className="relative z-10">
                   <h3 className="text-2xl font-bold mb-4">Our Mission</h3>
-                  <p className="text-lg text-gray-700">
+                  <p className="text-lg text-white/80">
                     To empower organizations with accessible, ethical AI solutions that solve real business challenges and drive meaningful innovation while ensuring responsible technology adoption.
                   </p>
 
-                  <div className="mt-6 pt-6 border-t border-gray-200">
+                  <div className="mt-6 pt-6 border-t border-white/10">
                     <h4 className="text-lg font-semibold mb-3">Our Vision</h4>
-                    <p className="text-gray-700">
+                    <p className="text-white/80">
                       A world where AI technology enhances human potential, creates sustainable business value, and contributes positively to society.
                     </p>
                   </div>
@@ -691,14 +691,14 @@ const About = () => {
                 delay={0.5 + index * 0.1}
                 hoverEffect={true}
               >
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-full transition-all duration-300 hover:shadow-md">
+                <div className="bg-[#131313] p-6 rounded-none shadow-none border border-white/10 h-full transition-all duration-300 hover:shadow-none">
                   <div className="flex items-start">
-                    <div className="bg-cyberpink/10 p-2 rounded-full mr-3 shrink-0 mt-1">
+                    <div className="bg-cyberpink/10 p-2 rounded-none mr-3 shrink-0 mt-1">
                       {item.icon}
                     </div>
                     <div>
                       <h3 className="text-xl font-bold mb-2">{item.value}</h3>
-                      <p className="text-gray-600">{item.description}</p>
+                      <p className="text-white/60">{item.description}</p>
                     </div>
                   </div>
                 </div>
@@ -707,7 +707,7 @@ const About = () => {
           </div>
 
           {/* Additional content - Approach */}
-          <div className="mt-20 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+          <div className="mt-20 bg-[#131313] rounded-none shadow-none border border-white/10 p-8">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <FloatingElement
                 animationType="slide-up"
@@ -715,7 +715,7 @@ const About = () => {
               >
                 <div>
                   <h3 className="text-2xl font-bold mb-4">Our Approach</h3>
-                  <p className="text-gray-700 mb-6">
+                  <p className="text-white/80 mb-6">
                     We believe in a human-centered approach to AI development, focusing on creating solutions that augment human capabilities rather than replace them. Our methodology combines technical excellence with deep business understanding.
                   </p>
 
@@ -751,10 +751,10 @@ const About = () => {
                   <LazyImage
                     src={getOptimizedImageUrl("https://images.unsplash.com/photo-1552664730-d307ca884978", 800, 85)}
                     alt="Team collaboration"
-                    className="rounded-xl shadow-lg"
+                    className="rounded-none shadow-none"
                     fallbackSrc={fallbackImages.team}
                   />
-                  <div className="absolute -z-10 -bottom-4 -left-4 w-full h-full bg-cyberpurple/10 rounded-xl"></div>
+                  <div className="absolute -z-10 -bottom-4 -left-4 w-full h-full bg-cyberpurple/10 rounded-none"></div>
                 </div>
               </FloatingElement>
             </div>
@@ -774,7 +774,7 @@ const About = () => {
               animationType="fade"
               duration={1}
             >
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyberorange/10 text-cyberorange text-sm font-medium mb-4">
+              <div className="inline-flex items-center px-4 py-2 rounded-none bg-cyberorange/10 text-cyberorange text-sm font-medium mb-4">
                 <Users className="h-4 w-4 mr-2" />
                 The People Behind Our Success
               </div>
@@ -791,7 +791,7 @@ const About = () => {
               animationType="slide-up"
               delay={0.3}
             >
-              <p className="text-gray-600 text-lg">
+              <p className="text-white/60 text-lg">
                 Our talented team combines expertise in AI research, software engineering, and business strategy to deliver exceptional solutions for our clients.
               </p>
             </FloatingElement>
@@ -843,21 +843,21 @@ const About = () => {
           </div>
 
           {/* Join our team CTA */}
-          <div className="mt-20 bg-gradient-to-r from-cyberpink/10 to-cyberpurple/10 rounded-2xl p-8 md:p-12">
+          <div className="mt-20 bg-gradient-to-r from-cyberpink/10 to-cyberpurple/10 rounded-none p-8 md:p-12">
             <div className="grid md:grid-cols-5 gap-8 items-center">
               <div className="md:col-span-3">
                 <FloatingElement
                   animationType="slide-up"
                   delay={0.5}
                 >
-                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Join Our Growing Team</h3>
+                  <h3 className="text-2xl font-bold mb-4 text-[#f7f7f5]">Join Our Growing Team</h3>
                 </FloatingElement>
 
                 <FloatingElement
                   animationType="slide-up"
                   delay={0.6}
                 >
-                  <p className="text-gray-700 mb-6">
+                  <p className="text-white/80 mb-6">
                     We're always looking for talented individuals who are passionate about AI and technology. Join us in our mission to make artificial intelligence accessible and valuable for businesses worldwide.
                   </p>
                 </FloatingElement>
@@ -885,9 +885,9 @@ const About = () => {
                         description: "Create solutions that make a difference for businesses"
                       }
                     ].map((item, idx) => (
-                      <div key={idx} className="bg-white rounded-lg p-4 shadow-sm">
-                        <h4 className="font-bold text-gray-900 mb-2">{item.title}</h4>
-                        <p className="text-gray-600 text-sm">{item.description}</p>
+                      <div key={idx} className="bg-[#131313] rounded-none p-4 shadow-none border border-white/10">
+                        <h4 className="font-bold text-[#f7f7f5] mb-2">{item.title}</h4>
+                        <p className="text-white/60 text-sm">{item.description}</p>
                       </div>
                     ))}
                   </div>
@@ -900,7 +900,7 @@ const About = () => {
                 >
                   <Link
                     to="/community"
-                    className="inline-flex items-center bg-gradient-to-r from-cyberpink to-cyberpurple text-white font-semibold py-3 px-6 rounded-md transition-all duration-300"
+                    className="inline-flex items-center bg-gradient-to-r from-cyberpink to-cyberpurple text-white font-semibold py-3 px-6 rounded-none transition-all duration-300"
                   >
                     Join Our Community
                     <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
@@ -914,21 +914,21 @@ const About = () => {
                   duration={6}
                 >
                   <div className="relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-cyberpink/20 to-cyberpurple/20 rounded-xl transform rotate-3"></div>
-                    <div className="relative bg-white rounded-xl shadow-lg p-6 transform -rotate-3">
+                    <div className="absolute inset-0 bg-gradient-to-br from-cyberpink/20 to-cyberpurple/20 rounded-none transform rotate-3"></div>
+                    <div className="relative bg-[#131313] rounded-none shadow-none p-6 transform -rotate-3 border border-white/10">
                       <LazyImage
                         src={getOptimizedImageUrl("https://images.unsplash.com/photo-1522202176988-66273c2fd55f", 800, 85)}
                         alt="Team collaboration"
-                        className="rounded-lg mb-4"
+                        className="rounded-none mb-4"
                         aspectRatio="aspect-[4/3]"
                         fallbackSrc={fallbackImages.team}
                       />
                       <div className="flex items-center justify-between">
                         <div>
-                          <h4 className="font-bold text-gray-900">Join Our Team</h4>
-                          <p className="text-gray-600 text-sm">Be part of our journey</p>
+                          <h4 className="font-bold text-[#f7f7f5]">Join Our Team</h4>
+                          <p className="text-white/60 text-sm">Be part of our journey</p>
                         </div>
-                        <div className="bg-cyberpink text-white p-2 rounded-full">
+                        <div className="bg-cyberpink text-white p-2 rounded-none">
                           <Users className="h-6 w-6" />
                         </div>
                       </div>
