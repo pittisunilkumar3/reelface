@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Check, Loader2, AlertCircle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -16,8 +16,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { sendEmail, type EmailData } from '../utils/emailService';
+import { CONTACT_EMAIL, openMailto } from '@/utils/mailto';
 
 // Define form validation schema
 const formSchema = z.object({
@@ -31,7 +30,6 @@ const formSchema = z.object({
 const ContactForm = () => {
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
 
   // Initialize form with React Hook Form and Zod validation
   const form = useForm<z.infer<typeof formSchema>>({
@@ -45,50 +43,24 @@ const ContactForm = () => {
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    setFormError(null);
-    console.log('🚀 Form submitted with values:', values);
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    const body = [
+      `Name: ${values.name}`,
+      `Email: ${values.email}`,
+      values.company ? `Company: ${values.company}` : '',
+      '',
+      values.message,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    try {
-      console.log('📧 Calling sendEmail function...');
-      
-      // Send email using the email service
-      const emailData: EmailData = {
-        name: values.name,
-        email: values.email,
-        company: values.company || '',
-        subject: values.subject,
-        message: values.message,
-      };
-      
-      console.log('📤 Email data:', emailData);
-      const result = await sendEmail(emailData);
-      console.log('📥 Email service result:', result);
-
-      if (!result.success) {
-        console.error('❌ Email send failed:', result.message);
-        throw new Error(result.message);
-      }
-
-      // Success case
-      console.log('✅ Email sent successfully!');
-      setIsSubmitted(true);
-      form.reset();
-      toast({
-        title: "Message sent successfully!",
-        description: "We'll get back to you as soon as possible. Check your email for confirmation.",
-      });
-    } catch (error) {
-      // Error case
-      console.error('❌ Form submission error:', error);
-      const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
-      setFormError(errorMessage);
-      toast({
-        title: "Error sending message",
-        description: errorMessage,
-        variant: "destructive",
-      });
-    }
+    openMailto(values.subject, body);
+    setIsSubmitted(true);
+    form.reset();
+    toast({
+      title: 'Your email app is opening',
+      description: `The message is pre-filled to ${CONTACT_EMAIL} — send it from your mail app.`,
+    });
   };
 
   return (
@@ -98,9 +70,9 @@ const ContactForm = () => {
           <div className="bg-[#131313]/5 rounded-none p-3 inline-flex items-center justify-center mb-4 border border-white/10">
             <Check className="h-8 w-8 text-white/70" />
           </div>
-          <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
+          <h3 className="text-2xl font-bold mb-2">Almost there!</h3>
           <p className="text-white/60 mb-6">
-            Thank you for reaching out. We'll get back to you shortly.
+            Your email app should open with the message pre-filled. Send it from there and we'll get back to you shortly.
           </p>
           <Button
             onClick={() => setIsSubmitted(false)}
@@ -111,12 +83,6 @@ const ContactForm = () => {
         </div>
       ) : (
         <Form {...form}>
-          {formError && (
-            <Alert variant="destructive" className="mb-6">
-              <AlertCircle className="h-4 w-4" />
-              <AlertDescription>{formError}</AlertDescription>
-            </Alert>
-          )}
 
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <div className="space-y-4">
@@ -215,19 +181,8 @@ const ContactForm = () => {
               />
             </div>
 
-            <Button
-              type="submit"
-              className="w-full button-primary"
-              disabled={form.formState.isSubmitting}
-            >
-              {form.formState.isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                "Send Message"
-              )}
+            <Button type="submit" className="w-full button-primary">
+              Send Message
             </Button>
           </form>
         </Form>

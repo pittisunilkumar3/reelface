@@ -2,15 +2,13 @@ import { useState, type FormEvent } from 'react';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import { cn } from '@/lib/utils';
-import { sendEmail } from '@/utils/emailService';
+import { CONTACT_EMAIL, openMailto } from '@/utils/mailto';
 import { initiateRazorpayBookCheckout, RAZORPAY_BOOK_CONFIG } from '@/utils/razorpayCheckout';
 import './Index.css';
 
 const BOOK_PRODUCT_ID = 'reelface-content-creation-book';
 const BOOK_PRICE_INR = RAZORPAY_BOOK_CONFIG.amountInPaise / 100;
 const BOOKING_SUBJECT = 'REELFACE Booking Enquiry';
-// Same inbox the email pipeline delivers to.
-const BOOKING_EMAIL = 'thereelface@gmail.com';
 
 const BOOK_TOPICS = [
   'Understanding the Creator Economy',
@@ -172,12 +170,12 @@ const Learn = () => (
   </section>
 );
 
-type SubmitState = 'idle' | 'sending' | 'sent' | 'fallback';
+type SubmitState = 'idle' | 'opened';
 
 const BookingForm = () => {
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -198,21 +196,9 @@ const BookingForm = () => {
       value('brief') || 'Not provided',
     ];
 
-    setSubmitState('sending');
-    const result = await sendEmail({ name, email, subject: BOOKING_SUBJECT, message: details.join('\n') });
-
-    if (result.success) {
-      form.reset();
-      setSubmitState('sent');
-      return;
-    }
-
-    // Email pipeline unreachable: hand the enquiry to the visitor's mail app instead.
     const enquiry = ['REELFACE BOOKING ENQUIRY', '', `Name / Company: ${name}`, `Email: ${email}`, ...details].join('\n');
-    const mail = document.createElement('a');
-    mail.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(BOOKING_SUBJECT)}&body=${encodeURIComponent(enquiry)}`;
-    mail.click();
-    setSubmitState('fallback');
+    openMailto(BOOKING_SUBJECT, enquiry);
+    setSubmitState('opened');
   };
 
   return (
@@ -287,21 +273,18 @@ const BookingForm = () => {
         The scope, fee and rights will be agreed before work begins.
       </p>
       <div className="form-submit">
-        <button className="btn" type="submit" disabled={submitState === 'sending'}>
-          {submitState === 'sending' ? 'Sending…' : 'Send booking enquiry ↗'}
-        </button>
-        <small>Emailed directly — you'll get a confirmation.</small>
+        <button className="btn" type="submit">Send booking enquiry ↗</button>
+        <small>Your email app will open with the enquiry details.</small>
       </div>
       <div
-        className={cn('form-status', (submitState === 'sent' || submitState === 'fallback') && 'visible')}
+        className={cn('form-status', submitState === 'opened' && 'visible')}
         role="status"
         aria-live="polite"
       >
-        {submitState === 'sent' && <p>Enquiry sent. I'll review your brief and get back to you.</p>}
-        {submitState === 'fallback' && (
+        {submitState === 'opened' && (
           <p>
-            Couldn't send directly — your email app should open with the enquiry filled in. If it doesn't, email{' '}
-            <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>{' '}
+            Your email app should open with the enquiry filled in. If it doesn't, email{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
             or WhatsApp{' '}
             <a href="https://wa.me/919505613553" target="_blank" rel="noopener noreferrer">
               +91 9505613553
